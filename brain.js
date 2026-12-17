@@ -194,7 +194,9 @@ export async function createBrain(onSelect){
       const old={selected,focus,hemisphere,isolated,layer,quizHighlight,groups:[...enabledGroups],view:currentView,position:camera.position.clone(),target:controls.target.clone(),viewName:document.querySelector('#view-name').textContent};
       const oldSize=renderer.getSize(new THREE.Vector2());
       selected=id;focus=true;quizHighlight=true;hemisphere=region().hemisphere==='midline'?'both':region().hemisphere;
-      layer=region().type==='cortex'?'cortex':'deep';enabledGroups.add(region().group);
+      layer=region().type==='cortex'?'cortex':'deep';
+      enabledGroups.clear();
+      if(region().type!=='cortex')enabledGroups.add(region().group);
       // Native geometry stays unchanged; faded neighbors expose buried parcels.
       isolated=false;
       updateMaterials();setView(region().view,true);

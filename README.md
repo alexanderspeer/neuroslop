@@ -63,7 +63,9 @@ Every loaded structure has an educational description, functions, example, and a
 - New guides cover additional nuclei, hypothalamic subdivisions, cerebellar parcels, tracts, sulci, muscles, and eye structures.
 - Cerebellar `v`, `m`, `l/l1`, and `l2` codes are expanded using the supplied registry’s vermis and hemispheric-zone groups.
 - Spatial hypothalamic labels are not falsely described as individual microscopic nuclei; the combined FaGE label remains combined.
-- Quiz sets: cortical, internal anatomy, head/neck, or everything; six questions per round.
+- Quiz sets target cortical regions (including frontal, parietal, temporal, occipital, limbic, and insular cortex) or specific subcortical groups such as basal ganglia, limbic system, thalamus, hypothalamus, brainstem, and cerebellum. Pathways, ventricles, sulcal landmarks, and all-brain review are also available.
+- Rounds contain up to six questions; very small pools use shorter rounds rather than repeating the same region.
+- Flashcards use the same anatomical groups as quizzes. The card front shows the structure name; the reverse shows its definition.
 - Focused practice: three questions for a selected region.
 - Visual questions render the actual supplied meshes with neighboring anatomy faded.
 - Distractors use matching laterality, exclude equivalent guide families, and avoid duplicate descriptions/functions/examples.

@@ -6,7 +6,10 @@
   --muted: #747b83;
   --line: #dfe2e5;
   --accent: #b75a38;
-  --orange-light: #f2e6e0;
+  --accent-fill: #b75a38;
+  --accent-soft: #f2e6e0;
+  --accent-line: #d9a183;
+  --orange-light: var(--accent-soft);
   --font: Arial, Helvetica, sans-serif;
   --heading: Arial, Helvetica, sans-serif;
 }
@@ -19,7 +22,10 @@
   --muted: #a1a7ae;
   --line: #363a3f;
   --accent: #e19a76;
-  --orange-light: #392b25;
+  --accent-fill: #b75a38;
+  --accent-soft: #392b25;
+  --accent-line: #6d4939;
+  --orange-light: var(--accent-soft);
 }
 
 :root[data-theme="dark"] body,
@@ -73,14 +79,15 @@
 }
 
 :root[data-theme="dark"] .primary-btn {
-  background: #b75a38;
+  background: var(--accent-fill);
   color: #fff;
   box-shadow: none;
 }
 
 :root[data-theme="dark"] .primary-btn:hover {
-  background: #ca6a46;
+  background: var(--accent-fill);
   color: #fff;
+  filter: brightness(1.12);
 }
 
 :root[data-theme="dark"] .segmented,
@@ -107,7 +114,7 @@
 }
 
 :root[data-theme="dark"] .deep-controls input {
-  accent-color: #d28b68;
+  accent-color: var(--accent-fill);
 }
 
 :root[data-theme="dark"] .atlas-controls select,
@@ -131,9 +138,9 @@
 }
 
 :root[data-theme="dark"] .atlas-controls button.active {
-  background: #392b25;
-  border-color: #6d4939;
-  color: #f0b18e;
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
 }
 
 :root[data-theme="dark"] .view-controls button {
@@ -433,6 +440,297 @@
   }
 }
 
+.flashcard-workspace {
+  display: grid;
+  gap: 22px;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--white);
+}
+
+.flashcard-toolbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.flashcard-toolbar label {
+  display: grid;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.flashcard-toolbar select {
+  width: min(520px, 68vw);
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+#flashcard-count {
+  padding-bottom: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.flashcard-card {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 24px;
+  min-height: 330px;
+  padding: 36px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+  text-align: center;
+}
+
+.flashcard-card:hover {
+  border-color: var(--accent);
+}
+
+.flashcard-card:disabled {
+  cursor: default;
+}
+
+#flashcard-face {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 1.2px;
+}
+
+#flashcard-text {
+  max-width: 730px;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.flashcard-card.is-flipped #flashcard-text {
+  font-size: 17px;
+  font-weight: 400;
+  text-align: left;
+}
+
+#flashcard-hint {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.flashcard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.flashcard-actions .text-btn {
+  margin-left: auto;
+}
+
+.flashcard-actions button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+:root[data-theme="dark"] .flashcard-workspace {
+  border-color: var(--line);
+  background: var(--white);
+}
+
+:root[data-theme="dark"] .flashcard-card {
+  border-color: #454a50;
+  background: #25292d;
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .flashcard-card:hover {
+  border-color: var(--accent);
+}
+
+@media (max-width: 650px) {
+  .flashcard-workspace {
+    gap: 16px;
+    padding: 14px;
+  }
+
+  .flashcard-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .flashcard-toolbar select {
+    width: 100%;
+  }
+
+  #flashcard-count {
+    padding-bottom: 0;
+  }
+
+  .flashcard-card {
+    min-height: 270px;
+    padding: 22px 16px;
+  }
+
+  #flashcard-text {
+    font-size: 21px;
+  }
+
+  .flashcard-card.is-flipped #flashcard-text {
+    font-size: 15px;
+  }
+
+  .flashcard-actions .text-btn {
+    margin-left: 0;
+  }
+}
+
+.accent-control {
+  position: relative;
+}
+
+.accent-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.accent-toggle:hover,
+.accent-toggle[aria-expanded="true"] {
+  border-color: var(--line);
+  background: var(--white);
+  color: var(--ink);
+}
+
+.accent-current,
+.accent-option-swatch {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  border-radius: 50%;
+  background: var(--accent-fill);
+}
+
+.accent-menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(100px, 1fr));
+  gap: 3px;
+  width: 240px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--white);
+  box-shadow: 0 8px 24px #0003;
+}
+
+.accent-menu[hidden] {
+  display: none;
+}
+
+.accent-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px;
+  border-radius: 3px;
+  color: var(--ink);
+  text-align: left;
+  font-size: 11px;
+}
+
+.accent-option:hover,
+.accent-option[aria-pressed="true"] {
+  background: var(--accent-soft);
+}
+
+.accent-option[aria-pressed="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.accent-option-swatch {
+  background: var(--swatch);
+}
+
+.primary-btn {
+  background: var(--accent-fill);
+}
+
+.primary-btn:hover {
+  background: var(--accent-fill);
+  filter: brightness(1.12);
+}
+
+.nav-item.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.atlas-controls button.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline-color: var(--accent);
+}
+
+input[type="range"],
+input[type="checkbox"],
+#cortex-opacity,
+.deep-controls input {
+  accent-color: var(--accent-fill);
+}
+
+.anatomy-detail {
+  border-left-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.coverage-track i {
+  background: var(--accent);
+}
+
+:root[data-theme="dark"] .region-category,
+:root[data-theme="dark"] .section-label,
+:root[data-theme="dark"] .eyebrow {
+  color: var(--accent);
+}
+
+@media (max-width: 650px) {
+  .accent-toggle {
+    gap: 5px;
+    padding: 5px;
+    font-size: 10px;
+  }
+}
+
 :root[data-theme="dark"] .nav-item,
 :root[data-theme="dark"] .workspace-label,
 :root[data-theme="dark"] .sidebar-bottom small,
@@ -453,8 +751,8 @@
 
 :root[data-theme="dark"] .nav-item.active,
 :root[data-theme="dark"] .mode-card.selected {
-  background: #392b25;
-  color: #f0b18e;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 :root[data-theme="dark"] .region-category,

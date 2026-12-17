@@ -15,7 +15,8 @@ const icons={
   rotate:'<path d="M4 10a8 8 0 0 1 14-4l2 2m0-5v5h-5M20 14a8 8 0 0 1-14 4l-2-2m0 5v-5h5"/>',
   bookmark:'<path d="M6 3h12v18l-6-4-6 4V3Z"/>',
    mixed:'<path d="M4 5h16v4H4zM4 11h16v4H4zM4 17h16v2H4z"/>',
-   slices:'<rect x="4" y="5" width="16" height="14" rx="1"/><path d="M8 5v14m8-14v14M4 9h16m-16 6h16"/>',
+  slices:'<rect x="4" y="5" width="16" height="14" rx="1"/><path d="M8 5v14m8-14v14M4 9h16m-16 6h16"/>',
+  cards:'<rect x="3" y="4" width="13" height="15" rx="1"/><path d="M8 7h4m-4 3h4"/><path d="M8 20h11a2 2 0 0 0 2-2V8"/>',
   search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
    eye:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',
@@ -25,12 +26,45 @@ const icon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]||ico
 function fillIcons(root=document){root.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));}
 fillIcons();
 const themeButton=$('#theme-toggle');
+const accentOptions={
+  orange:{label:'Orange',light:'#b75a38',dark:'#e19a76',fill:'#b75a38',softLight:'#f2e6e0',softDark:'#392b25',lineLight:'#d9a183',lineDark:'#6d4939'},
+  blue:{label:'Blue',light:'#356ea5',dark:'#83b5e8',fill:'#356ea5',softLight:'#e4eff9',softDark:'#24374b',lineLight:'#86afd5',lineDark:'#456b8c'},
+  teal:{label:'Teal',light:'#197d72',dark:'#76c6b6',fill:'#197d72',softLight:'#e0f1ed',softDark:'#203c39',lineLight:'#7fbdb1',lineDark:'#42766e'},
+  violet:{label:'Violet',light:'#7355a6',dark:'#b9a4e9',fill:'#7355a6',softLight:'#eee8f7',softDark:'#352b47',lineLight:'#a895ce',lineDark:'#6d5b8d'},
+  rose:{label:'Rose',light:'#a74567',dark:'#e696b0',fill:'#a74567',softLight:'#f7e5eb',softDark:'#442a35',lineLight:'#d28ba2',lineDark:'#825269'},
+  green:{label:'Green',light:'#587a31',dark:'#afd17c',fill:'#587a31',softLight:'#e9f1dd',softDark:'#2e3b24',lineLight:'#a1bc7a',lineDark:'#627e45'},
+};
+let activeAccent='orange';
+try{
+  const savedAccent=localStorage.getItem('neuroatlas-accent');
+  if(savedAccent in accentOptions)activeAccent=savedAccent;
+}catch{}
+const accentMenu=$('#accent-menu');
+accentMenu.innerHTML=Object.entries(accentOptions).map(([id,option])=>
+  `<button type="button" class="accent-option" data-accent="${id}" aria-pressed="false"><span class="accent-option-swatch" style="--swatch:${option.fill}"></span>${option.label}</button>`
+).join('');
+function applyAccent(id=activeAccent){
+  if(!accentOptions[id])id='orange';
+  activeAccent=id;
+  const option=accentOptions[id],dark=document.documentElement.dataset.theme==='dark';
+  const root=document.documentElement.style;
+  root.setProperty('--accent',dark?option.dark:option.light);
+  root.setProperty('--accent-fill',option.fill);
+  root.setProperty('--accent-soft',dark?option.softDark:option.softLight);
+  root.setProperty('--accent-line',dark?option.lineDark:option.lineLight);
+  root.setProperty('--orange-light',dark?option.softDark:option.softLight);
+  document.querySelector('.accent-current').style.backgroundColor=option.fill;
+  accentMenu.querySelectorAll('[data-accent]').forEach(button=>
+    button.setAttribute('aria-pressed',String(button.dataset.accent===id))
+  );
+}
 function applyTheme(theme){
   document.documentElement.dataset.theme=theme;
   themeButton.innerHTML=icon(theme==='dark'?'sun':'moon');
   themeButton.setAttribute('aria-label',`Switch to ${theme==='dark'?'light':'dark'} theme`);
   themeButton.setAttribute('aria-pressed',String(theme==='dark'));
   document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#17191c':'#f7f8fa';
+  applyAccent();
 }
 applyTheme(document.documentElement.dataset.theme||'light');
 themeButton.onclick=()=>{
@@ -38,6 +72,32 @@ themeButton.onclick=()=>{
   applyTheme(next);
   try{localStorage.setItem('neuroatlas-theme',next);}catch{}
 };
+$('#accent-toggle').onclick=()=>{
+  const open=accentMenu.hidden;
+  accentMenu.hidden=!open;
+  $('#accent-toggle').setAttribute('aria-expanded',String(open));
+};
+accentMenu.onclick=event=>{
+  const option=event.target.closest('[data-accent]');
+  if(!option)return;
+  applyAccent(option.dataset.accent);
+  try{localStorage.setItem('neuroatlas-accent',activeAccent);}catch{}
+  accentMenu.hidden=true;
+  $('#accent-toggle').setAttribute('aria-expanded','false');
+};
+document.addEventListener('pointerdown',event=>{
+  if(!event.target.closest('.accent-control')){
+    accentMenu.hidden=true;
+    $('#accent-toggle').setAttribute('aria-expanded','false');
+  }
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!accentMenu.hidden){
+    accentMenu.hidden=true;
+    $('#accent-toggle').setAttribute('aria-expanded','false');
+    $('#accent-toggle').focus();
+  }
+});
 const brainArt=`<svg viewBox="0 0 56 44" aria-hidden="true"><path d="M9 31C2 28 2 21 6 18c-1-6 4-11 10-11 3-7 11-5 14-3 6-3 12 1 13 5 8 1 12 8 10 14 1 7-6 12-13 12H15c-3 0-5-1-6-4Z"/><path d="M15 7c-3 5 4 7 5 3s8-3 7 2-7 4-6 9 6 7 10 3m-25-6c5-2 12 0 10 5s-8 2-7 8m21-27c-3 4 4 7 8 6s6 3 3 6-10-1-10 4 5 3 7 7m5-18c-4 7 8 6 6 12s-5 4-3 10M15 35c-2-4 4-6 8-4s7 2 8-4m8 8 3 6h-6l-4-6"/></svg>`;
 let state={saved:[],history:[]};
 try{const s=JSON.parse(localStorage.getItem('neuroatlas-v1'));if(s&&Array.isArray(s.saved)&&Array.isArray(s.history))state=s;}catch{}
@@ -51,9 +111,39 @@ for(const entry of state.history)for(const answer of entry.answers||[]){
 }
 let toastTimer;
 function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2800);}
-let selected='spl-11',brain=null,focus=false,labels=true,page='explore',savedOnly=false,quizMode='mixed',quizScope=null,regionKind='internal',quizPool='internal';
+let selected='spl-11',brain=null,focus=false,labels=true,page='explore',savedOnly=false,quizMode='mixed',quizScope=null,regionKind='internal',quizPool='cortex';
+let flashcardPool='cortex',flashcardDeck=[],flashcardIndex=0,flashcardFlipped=false;
 if(migrated)persist();
 const inPool=(r,pool)=>pool==='all'||pool==='cortex'&&r.type==='cortex'||pool==='internal'&&r.type!=='cortex'&&r.group!=='head-neck'||pool==='external'&&r.group==='head-neck';
+const basalGangliaKeys=new Set(['caudate nucleus','putamen','globus pallidus pars externa','globus pallidus pars interna','nucleus accumbens','subthalamic nucleus']);
+const limbicKeys=new Set(['hippocampus','amygdala','nucleus accumbens','mammillary body','anterior thalamic nucleus','fornix of forebrain','mammillothalamic tract']);
+const quizPools={
+  cortex:{label:'All cortical regions',section:'Cerebral cortex',matches:r=>r.type==='cortex'},
+  'cortex-frontal':{label:'Frontal lobe',section:'Cerebral cortex',matches:r=>r.type==='cortex'&&r.lobe==='Frontal'},
+  'cortex-parietal':{label:'Parietal lobe',section:'Cerebral cortex',matches:r=>r.type==='cortex'&&r.lobe==='Parietal'},
+  'cortex-temporal':{label:'Temporal lobe',section:'Cerebral cortex',matches:r=>r.type==='cortex'&&r.lobe==='Temporal'},
+  'cortex-occipital':{label:'Occipital lobe',section:'Cerebral cortex',matches:r=>r.type==='cortex'&&r.lobe==='Occipital'},
+  'cortex-limbic':{label:'Limbic cortex',section:'Cerebral cortex',matches:r=>r.type==='cortex'&&r.lobe==='Limbic'},
+  'cortex-insular':{label:'Insular cortex',section:'Cerebral cortex',matches:r=>r.type==='cortex'&&r.lobe==='Insular'},
+  subcortical:{label:'All subcortical structures',section:'Subcortical systems',matches:r=>r.type!=='cortex'&&r.group!=='head-neck'&&r.group!=='sulci'},
+  'basal-ganglia':{label:'Basal ganglia',section:'Subcortical systems',matches:r=>basalGangliaKeys.has(r.key)||r.key==='substantia nigra'},
+  'limbic-system':{label:'Limbic system',section:'Subcortical systems',matches:r=>(r.type==='cortex'&&r.lobe==='Limbic')||limbicKeys.has(r.key)},
+  thalamus:{label:'Thalamus & nuclei',section:'Subcortical systems',matches:r=>r.group==='thalamus'},
+  hypothalamus:{label:'Hypothalamus & pituitary',section:'Subcortical systems',matches:r=>r.group==='hypothalamus'},
+  brainstem:{label:'Brainstem',section:'Subcortical systems',matches:r=>r.group==='brainstem'},
+  cerebellum:{label:'Cerebellum',section:'Subcortical systems',matches:r=>r.group==='cerebellum'},
+  pathways:{label:'White matter & pathways',section:'Connections and spaces',matches:r=>r.group==='tracts'},
+  ventricles:{label:'Ventricular system',section:'Connections and spaces',matches:r=>r.group==='ventricles'},
+  sulci:{label:'Sulcal landmarks',section:'Connections and spaces',matches:r=>r.group==='sulci'},
+  'all-brain':{label:'All brain structures',section:'Connections and spaces',matches:r=>r.group!=='head-neck'},
+};
+const quizPoolRegions=id=>regions.filter(r=>quizPools[id]?.matches(r));
+const quizPoolLabel=id=>quizPools[id]?.label||quizPools.cortex.label;
+const quizPoolOptions=()=>['Cerebral cortex','Subcortical systems','Connections and spaces'].map(section=>{
+  const options=Object.entries(quizPools).filter(([,pool])=>pool.section===section)
+    .map(([id,pool])=>`<option value="${id}">${pool.label} · ${quizPoolRegions(id).length}</option>`).join('');
+  return `<optgroup label="${section}">${options}</optgroup>`;
+}).join('');
 $('.nav-count').textContent=counts.total;$('#total-regions').textContent=counts.total;
 $('#atlas-lobe').innerHTML='<option value="">All anatomical groups</option>'+Object.entries(groupNames).map(([key,name])=>`<option value="${key}">${name}</option>`).join('');
 $('#deep-controls').innerHTML='<span>SHOW</span>'+Object.entries(groupNames).filter(([key])=>key!=='cortex').map(([key,name])=>`<label><input type="checkbox" data-structure-group="${key}" ${['deep','thalamus','hypothalamus','brainstem'].includes(key)?'checked':''}> ${name}</label>`).join('');
@@ -104,6 +194,7 @@ const pageCopy={
   view:['MRI slices','MRI slice viewer','T1- and T2-weighted MRI · 1 mm isotropic volumes · sagittal, coronal, and axial planes.'],
   library:['Region library','Structure index',`${counts.total} anatomical models with descriptions and associated functions.`],
   quiz:['Practice & quizzes','Practice and quizzes','Select a quiz format and anatomical group.'],
+  flashcards:['Flashcards','Flashcards','Review names and definitions by anatomical group.'],
   progress:['Quiz results','Quiz results','Scores and correctly identified structures.']
 };
 let sliceViewerStarted=false;
@@ -111,8 +202,9 @@ function showPage(name){
   page=name;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===`${name}-page`));
   document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
   const [crumb,title,subtitle]=pageCopy[name];$('#breadcrumb').textContent=crumb;$('#page-title').textContent=title;$('#page-subtitle').textContent=subtitle;
-  $('#start-quiz').style.display=name==='quiz'||name==='view'?'none':'flex';
+  $('#start-quiz').style.display=name==='quiz'||name==='view'||name==='flashcards'?'none':'flex';
   if(name==='library')renderLibrary();if(name==='progress')renderProgress();
+  if(name==='flashcards')renderFlashcards();
   if(name==='view'&&!sliceViewerStarted){
     sliceViewerStarted=true;
     import('./slice-viewer.js').then(({createSliceViewer})=>createSliceViewer()).catch(error=>{
@@ -164,22 +256,82 @@ $('#saved-filter').onclick=()=>{savedOnly=!savedOnly;$('#saved-filter').classLis
 
 function renderSetup(){
   const scope=regions.find(r=>r.id===quizScope);
-    $('#quiz-content').innerHTML=`<div class="quiz-setup"><div class="quiz-eyebrow">PRACTICE</div><h2>${scope?`Review ${scope.name.toLowerCase()}.`:'Choose a quiz format.'}</h2><p>${scope?'Three questions about this structure and its associated functions.':'328 structures: cortical regions, nuclei, pathways, cerebellar lobules, sulci, and head-and-neck anatomy.'}</p>${scope?`<div class="quiz-region-hint">Focused quiz · ${scope.name} · 3 questions<br>Identify the structure, definition, and associated functions.</div>`:`<div class="mode-grid"><button class="mode-card ${quizMode==='visual'?'selected':''}" data-mode="visual">${icon('eye')}<strong>Structure identification</strong><p>Identify a highlighted SPL-PNL model.</p></button><button class="mode-card ${quizMode==='functions'?'selected':''}" data-mode="functions">${icon('book')}<strong>Function and anatomy</strong><p>Match an anatomical description to its model.</p></button><button class="mode-card ${quizMode==='mixed'?'selected':''}" data-mode="mixed">${icon('mixed')}<strong>Mixed quiz</strong><p>Combine model identification and anatomy questions.</p></button></div>`}<div class="quiz-start-row"><span>${scope?'3':'6'} questions <span style="padding:0 7px">·</span> Untimed</span><button class="primary-btn" id="begin-quiz">Begin <span>→</span></button></div></div>`;
+    const questionCount=scope?3:Math.min(6,quizPoolRegions(quizPool).length);
+    $('#quiz-content').innerHTML=`<div class="quiz-setup"><div class="quiz-eyebrow">PRACTICE</div><h2>${scope?`Review ${scope.name.toLowerCase()}.`:'Choose a quiz format.'}</h2><p>${scope?'Three questions about this structure and its associated functions.':'Choose a cortical region or subcortical system to practice.'}</p>${scope?`<div class="quiz-region-hint">Focused quiz · ${scope.name} · 3 questions<br>Identify the structure, definition, and associated functions.</div>`:`<div class="mode-grid"><button class="mode-card ${quizMode==='visual'?'selected':''}" data-mode="visual">${icon('eye')}<strong>Structure identification</strong><p>Identify a highlighted SPL-PNL model.</p></button><button class="mode-card ${quizMode==='functions'?'selected':''}" data-mode="functions">${icon('book')}<strong>Function and anatomy</strong><p>Match an anatomical description to its model.</p></button><button class="mode-card ${quizMode==='mixed'?'selected':''}" data-mode="mixed">${icon('mixed')}<strong>Mixed quiz</strong><p>Combine model identification and anatomy questions.</p></button></div>`}<div class="quiz-start-row"><span><b id="quiz-question-count">${questionCount}</b> questions <span style="padding:0 7px">·</span> Untimed</span><button class="primary-btn" id="begin-quiz">Begin <span>→</span></button></div></div>`;
   document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{quizMode=b.dataset.mode;renderSetup();});
   $('#begin-quiz').onclick=startQuiz;
   if(!scope){
-    $('.quiz-start-row').insertAdjacentHTML('beforebegin',`<div class="quiz-pool"><label>Practice set<select id="quiz-pool"><option value="internal">Internal anatomy · ${counts.internal}</option><option value="cortex">Cortical regions · ${counts.cortex}</option><option value="external">Head, neck & eyes · ${counts.external}</option><option value="all">Everything · ${counts.total}</option></select></label></div><div class="quiz-region-hint">6 questions per round, using your original SPL-PNL meshes. Visual questions fade surrounding anatomy. Function questions use anatomy-specific clues; related subdivisions with shared functions are excluded from competing answers.</div>`);
-    $('#quiz-pool').value=quizPool;$('#quiz-pool').onchange=e=>quizPool=e.target.value;
+    $('.quiz-start-row').insertAdjacentHTML('beforebegin',`<div class="quiz-pool"><label>Practice set<select id="quiz-pool">${quizPoolOptions()}</select></label></div><div class="quiz-region-hint">Questions are drawn from the selected anatomical group. Choices favor related regions on the same side.</div>`);
+    $('#quiz-pool').value=quizPool;
+    $('#quiz-pool').onchange=e=>{
+      quizPool=e.target.value;
+      $('#quiz-question-count').textContent=Math.min(6,quizPoolRegions(quizPool).length);
+    };
   }
 }
 const shuffle=a=>{const result=[...a];for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}return result;};
-function distractors(region){
-  const eligible=regions.filter(r=>r.hemisphere===region.hemisphere&&r.guideFamily!==region.guideFamily&&r.id!==region.id
+function loadFlashcardPool(id,randomize=false){
+  flashcardPool=id;
+  flashcardDeck=quizPoolRegions(id);
+  if(randomize)flashcardDeck=shuffle(flashcardDeck);
+  flashcardIndex=0;
+  flashcardFlipped=false;
+  renderFlashcards();
+}
+function renderFlashcards(){
+  const select=$('#flashcard-pool');
+  if(!select.options.length)select.innerHTML=quizPoolOptions();
+  select.value=flashcardPool;
+  if(!flashcardDeck.length)flashcardDeck=quizPoolRegions(flashcardPool);
+  const region=flashcardDeck[flashcardIndex];
+  const card=$('#flashcard-card');
+  card.disabled=!region;
+  card.classList.toggle('is-flipped',flashcardFlipped);
+  card.setAttribute('aria-pressed',String(flashcardFlipped));
+  $('#flashcard-face').textContent=flashcardFlipped?'DEFINITION':'STRUCTURE';
+  $('#flashcard-text').textContent=region?(flashcardFlipped?region.description:region.name):'No structures in this group.';
+  $('#flashcard-count').textContent=region?`Card ${flashcardIndex+1} of ${flashcardDeck.length}`:'Card 0 of 0';
+  $('#flashcard-flip').textContent=flashcardFlipped?'Show name':'Show definition';
+  $('#flashcard-previous').disabled=flashcardDeck.length<2;
+  $('#flashcard-next').disabled=flashcardDeck.length<2;
+}
+function moveFlashcard(step){
+  if(!flashcardDeck.length)return;
+  flashcardIndex=(flashcardIndex+step+flashcardDeck.length)%flashcardDeck.length;
+  flashcardFlipped=false;
+  renderFlashcards();
+}
+$('#flashcard-pool').innerHTML=quizPoolOptions();
+$('#flashcard-pool').onchange=e=>loadFlashcardPool(e.target.value);
+$('#flashcard-card').onclick=()=>{flashcardFlipped=!flashcardFlipped;renderFlashcards();};
+$('#flashcard-flip').onclick=()=>{flashcardFlipped=!flashcardFlipped;renderFlashcards();};
+$('#flashcard-previous').onclick=()=>moveFlashcard(-1);
+$('#flashcard-next').onclick=()=>moveFlashcard(1);
+$('#flashcard-shuffle').onclick=()=>loadFlashcardPool(flashcardPool,true);
+document.addEventListener('keydown',event=>{
+  if(page!=='flashcards'||event.altKey||event.ctrlKey||event.metaKey)return;
+  const target=event.target instanceof Element?event.target:null;
+  if(target?.closest('select,input,textarea,[contenteditable="true"]'))return;
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+    event.preventDefault();
+    moveFlashcard(event.key==='ArrowLeft'?-1:1);
+  }else if(event.code==='Space'&&(!target||target===document.body||target.id==='flashcard-card')){
+    event.preventDefault();
+    $('#flashcard-card').click();
+  }
+});
+function distractors(region,preferredPool=regions){
+  const eligibleFrom=pool=>pool.filter(r=>r.hemisphere===region.hemisphere&&r.guideFamily!==region.guideFamily&&r.id!==region.id
     &&r.description!==region.description&&r.example!==region.example&&r.functions.join('|')!==region.functions.join('|'));
-  const close=shuffle(eligible.filter(r=>r.group===region.group));
-  const rest=shuffle(eligible.filter(r=>r.group!==region.group));
+  const preferred=eligibleFrom(preferredPool),eligible=eligibleFrom(regions);
+  const close=shuffle(preferred.filter(r=>r.group===region.group));
+  const rest=shuffle(preferred.filter(r=>r.group!==region.group));
+  const fallback=[...shuffle(eligible.filter(r=>r.group===region.group)),...shuffle(eligible.filter(r=>r.group!==region.group))];
   const chosen=[],families=new Set([region.guideFamily]),descriptions=new Set([region.description]),examples=new Set([region.example]),functions=new Set([region.functions.join('|')]);
-  for(const candidate of [...close,...rest]){
+  const seen=new Set();
+  for(const candidate of [...close,...rest,...fallback]){
+    if(seen.has(candidate.id))continue;
+    seen.add(candidate.id);
     const tags=candidate.functions.join('|');
     if(families.has(candidate.guideFamily)||descriptions.has(candidate.description)||examples.has(candidate.example)||functions.has(tags))continue;
     chosen.push(candidate);families.add(candidate.guideFamily);descriptions.add(candidate.description);examples.add(candidate.example);functions.add(tags);
@@ -199,10 +351,11 @@ function startQuiz(){
       {region:scope,type:'focused',prompt:`Which example is associated with the ${scope.name.toLowerCase()}?`,choices:shuffle([scope,...others].map(r=>({id:r.id,text:r.example})))}
     ];
   }else{
-    questions=shuffle(regions.filter(r=>inPool(r,quizPool))).slice(0,6).map((r,i)=>({
+    const pool=quizPoolRegions(quizPool);
+    questions=shuffle(pool).slice(0,Math.min(6,pool.length)).map((r,i)=>({
       region:r,type:quizMode==='visual'||(quizMode==='mixed'&&i%2===0)?'visual':'function',
       prompt:r.clues[Math.floor(Math.random()*r.clues.length)],
-      choices:shuffle([r,...distractors(r)]).map(x=>({id:x.id,text:x.name}))
+      choices:shuffle([r,...distractors(r,pool)]).map(x=>({id:x.id,text:x.name}))
     }));
     for(const q of questions)if(q.type==='visual')q.image=brain.snapshot(q.region.id);
   }
@@ -233,7 +386,7 @@ function answerQuestion(id){
 }
 function finishQuiz(){
   const score=answers.filter(a=>a.correct).length;
-  state.history.push({date:new Date().toISOString(),score,total:questions.length,mode:quizScope?'Focused practice':quizMode==='mixed'?'Mixed practice':quizMode==='visual'?'Visual identification':'Brain functions',answers:[...answers]});
+  state.history.push({date:new Date().toISOString(),score,total:questions.length,mode:quizScope?`Focused · ${quizScope.name}`:`${quizPoolLabel(quizPool)} · ${quizMode==='mixed'?'Mixed':quizMode==='visual'?'Visual':'Functions'}`,answers:[...answers]});
   persist();
   $('#quiz-content').innerHTML=`<div class="results"><div class="quiz-eyebrow">QUIZ RESULTS</div><div class="score-ring">${score}<span style="font-size:13px;color:#ab9c91;margin-top:-28px">of ${questions.length}</span></div><h2>${score} of ${questions.length} correct</h2><p>Review the answers below. ${saveFailed?'Results are available for this session.':'Results are saved on this device.'}</p><div class="results-buttons"><button class="primary-btn" id="again">Repeat quiz →</button><button class="outline-btn" id="back-explore">Back to atlas</button></div><div class="review-list">${answers.map(a=>{const r=regions.find(x=>x.id===a.region);return `<div class="review-row"><span class="${a.correct?'good':'bad'}">${a.correct?'✓ Correct':'↻ Review'}</span> · <strong>${r.name}</strong><br>${r.fact}</div>`;}).join('')}</div></div>`;
   $('#again').onclick=renderSetup;$('#back-explore').onclick=()=>showPage('explore');
