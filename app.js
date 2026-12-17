@@ -34,7 +34,7 @@ const accentOptions={
   rose:{label:'Rose',light:'#a74567',dark:'#e696b0',fill:'#a74567',softLight:'#f7e5eb',softDark:'#442a35',lineLight:'#d28ba2',lineDark:'#825269'},
   green:{label:'Green',light:'#587a31',dark:'#afd17c',fill:'#587a31',softLight:'#e9f1dd',softDark:'#2e3b24',lineLight:'#a1bc7a',lineDark:'#627e45'},
 };
-let activeAccent='orange';
+let activeAccent='teal';
 try{
   const savedAccent=localStorage.getItem('neuroatlas-accent');
   if(savedAccent in accentOptions)activeAccent=savedAccent;
@@ -44,7 +44,7 @@ accentMenu.innerHTML=Object.entries(accentOptions).map(([id,option])=>
   `<button type="button" class="accent-option" data-accent="${id}" aria-pressed="false"><span class="accent-option-swatch" style="--swatch:${option.fill}"></span>${option.label}</button>`
 ).join('');
 function applyAccent(id=activeAccent){
-  if(!accentOptions[id])id='orange';
+  if(!accentOptions[id])id='teal';
   activeAccent=id;
   const option=accentOptions[id],dark=document.documentElement.dataset.theme==='dark';
   const root=document.documentElement.style;
@@ -63,7 +63,7 @@ function applyTheme(theme){
   themeButton.innerHTML=icon(theme==='dark'?'sun':'moon');
   themeButton.setAttribute('aria-label',`Switch to ${theme==='dark'?'light':'dark'} theme`);
   themeButton.setAttribute('aria-pressed',String(theme==='dark'));
-  document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#17191c':'#f7f8fa';
+  document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#171922':'#f5f7f7';
   applyAccent();
 }
 applyTheme(document.documentElement.dataset.theme||'light');
@@ -93,6 +93,7 @@ document.addEventListener('pointerdown',event=>{
 });
 document.addEventListener('keydown',event=>{
   if(event.key==='Escape'&&!accentMenu.hidden){
+    event.preventDefault();
     accentMenu.hidden=true;
     $('#accent-toggle').setAttribute('aria-expanded','false');
     $('#accent-toggle').focus();
@@ -219,7 +220,17 @@ $('#brain-label').onclick=()=>{if(innerWidth<650) $('.detail-card').scrollIntoVi
 function setFocus(value){focus=value;brain?.focus(value);$('#view-3d').classList.toggle('selected',!value);$('#view-focus').classList.toggle('selected',value);}
 $('#view-3d').onclick=()=>setFocus(false);$('#view-focus').onclick=()=>setFocus(true);
 $('#zoom-in').onclick=()=>brain?.zoom(.87);$('#zoom-out').onclick=()=>brain?.zoom(1.15);
-$('#reset-view').onclick=()=>{activeExplorePool=null;renderRegionGrid();brain?.reset();selectRegion('spl-11');setFocus(false);brain?.hemisphere('both');$('#isolate-region').setAttribute('aria-pressed','false');};
+function returnToWholeBrain(){activeExplorePool=null;renderRegionGrid();brain?.reset();selectRegion('spl-11');setFocus(false);brain?.hemisphere('both');$('#isolate-region').setAttribute('aria-pressed','false');}
+$('#reset-view').onclick=returnToWholeBrain;
+$('#brain-label').ondblclick=()=>{if(focus||$('#isolate-region').classList.contains('active'))returnToWholeBrain();};
+document.addEventListener('keydown',event=>{
+  if(event.key!=='Escape'||event.defaultPrevented||page!=='explore'||!accentMenu.hidden||document.querySelector('dialog[open]'))return;
+  const target=event.target instanceof Element?event.target:null;
+  if(target?.closest('input,select,textarea,[contenteditable="true"]'))return;
+  if(!focus&&!$('#isolate-region').classList.contains('active'))return;
+  event.preventDefault();
+  returnToWholeBrain();
+});
 $('#hemisphere-select').onchange=e=>{
   const side=e.target.value;
   if(side!=='both'){const current=regions.find(r=>r.id===selected),counterpart=regions.find(r=>r.hemisphere===side&&r.key===current.key);if(counterpart)selectRegion(counterpart.id,{navigate:false});}
@@ -411,7 +422,7 @@ function renderProgress(){
   $('#progress-practice').onclick=()=>openQuiz();
 }
 
-createBrain(selectRegion).then(instance=>{brain=instance;brain.select(selected);brain.hemisphere('both');setFocus(focus);brain.labels(labels);}).catch(error=>{
+createBrain(selectRegion,returnToWholeBrain).then(instance=>{brain=instance;brain.select(selected);brain.hemisphere('both');setFocus(focus);brain.labels(labels);}).catch(error=>{
   console.error(error);
   $('#model-loading').innerHTML='The 3D viewer couldn’t load.<span>Try a browser with WebGL enabled. The library and function quizzes still work.</span>';
   $('#brain-label').style.display='none';

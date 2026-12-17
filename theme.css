@@ -2384,6 +2384,152 @@ h1 {
 }
 
 /* Keep the text-only navigation and atlas details comfortable to scan. */
+/* Separate content with whitespace rather than decorative rules. */
+.region-example,
+.detail-pagination,
+.flashcard-actions,
+.coverage-row,
+.history-row,
+.quiz-start-row,
+.review-list,
+.review-row,
+.viewer-footer,
+.topbar,
+.sidebar,
+.sidebar-bottom,
+.deep-controls,
+.atlas-controls,
+footer {
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.view-controls > div {
+  height: 0;
+  margin: 4px 0;
+  background: transparent;
+}
+
+#flashcards-page.active .flashcard-actions,
+#explore-page.active .explorer-layout > .detail-card .detail-pagination,
+#explore-page.active .detail-card .region-example,
+:root[data-theme="dark"] .detail-pagination {
+  border-top: 0;
+  border-bottom: 0;
+}
+
+#explore-page.active .view-controls {
+  right: 24px;
+  bottom: 72px;
+}
+
+#explore-page.active .axis {
+  left: 28px;
+  bottom: 65px;
+}
+
+#explore-page.active .viewer-footer {
+  left: 28px;
+  right: 28px;
+  bottom: 22px;
+  gap: 24px;
+}
+
+#explore-page.active .viewer-footer > span {
+  line-height: 1.6;
+}
+
+#explore-page.active .region-section {
+  margin-top: 36px;
+}
+
+@media (max-width: 650px) {
+  #explore-page.active .view-controls {
+    right: 14px;
+    bottom: 84px;
+  }
+
+  #explore-page.active .axis {
+    left: 16px;
+    bottom: 76px;
+  }
+
+  #explore-page.active .viewer-footer {
+    left: 16px;
+    right: 16px;
+    bottom: 20px;
+    gap: 16px;
+  }
+}
+
+:root {
+  --bg: #f5f7f7;
+  --white: #ffffff;
+  --ink: #252a35;
+  --muted: #626e79;
+  --line: #d9e2e3;
+  --font: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  --heading: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+}
+
+:root[data-theme="dark"] {
+  --bg: #171922;
+  --white: #212431;
+  --ink: #eff1f5;
+  --muted: #afb7c4;
+  --line: #393e4c;
+}
+
+h1, h2, h3,
+.brand,
+.detail-card h2,
+.section-heading h2,
+.library-card h2,
+.quiz-setup h2,
+.question-card h2,
+.results h2,
+.history h2,
+dialog h2 {
+  font-family: var(--heading);
+  letter-spacing: -.025em;
+}
+
+.nav-item,
+button,
+select,
+input {
+  font-family: var(--font);
+}
+
+.library-card,
+.region-tile,
+.quiz-setup,
+.question-card,
+.stat-card,
+.history,
+.flashcard-workspace {
+  border-color: var(--line);
+}
+
+.region-function-list li::marker {
+  color: var(--accent);
+}
+
+.outline-btn:hover,
+.text-btn:hover,
+.icon-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
+}
+
+:root[data-theme="dark"] .search-box,
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] .answer,
+:root[data-theme="dark"] .mode-card {
+  background-color: #272b39;
+}
+
 #explore-page.active .anatomy-layer-row {
   left: 50%;
   transform: translateX(-50%);

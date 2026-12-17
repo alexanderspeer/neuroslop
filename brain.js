@@ -28,7 +28,7 @@ async function loadPack(pack,onProgress){
   return models;
 }
 
-export async function createBrain(onSelect){
+export async function createBrain(onSelect,onReturnToWhole){
   const host=document.querySelector('#canvas-host');
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -136,17 +136,24 @@ export async function createBrain(onSelect){
     document.querySelectorAll('.orientation').forEach(el=>el.style.display='none');
   });
   const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
-  let start={x:0,y:0};
-  renderer.domElement.addEventListener('pointerdown',e=>{start={x:e.clientX,y:e.clientY};});
-  renderer.domElement.addEventListener('pointerup',e=>{
-    if(e.button!==0||Math.hypot(e.clientX-start.x,e.clientY-start.y)>5)return;
+  function hitAt(e){
     const rect=renderer.domElement.getBoundingClientRect();
     pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);
     raycaster.setFromCamera(pointer,camera);
     const targets=meshes.filter(m=>m.visible&&!(layer==='context'&&m.userData.region.type==='cortex'));
     const hits=raycaster.intersectObjects(targets);
-    const hit=hits.find(h=>h.object.material.opacity===1)||hits[0];
+    return hits.find(h=>h.object.material.opacity===1)||hits[0];
+  }
+  let start={x:0,y:0};
+  renderer.domElement.addEventListener('pointerdown',e=>{start={x:e.clientX,y:e.clientY};});
+  renderer.domElement.addEventListener('pointerup',e=>{
+    if(e.button!==0||e.detail>1||Math.hypot(e.clientX-start.x,e.clientY-start.y)>5)return;
+    const hit=hitAt(e);
     if(hit)onSelect(hit.object.name,{navigate:false});
+  });
+  renderer.domElement.addEventListener('dblclick',e=>{
+    const hit=hitAt(e);
+    if(hit?.object.name===selected&&(focus||isolated))onReturnToWhole();
   });
   function updateLabel(){
     const r=region(),point=centerOf(r).project(camera),w=host.clientWidth,h=host.clientHeight;
