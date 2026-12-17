@@ -5,6 +5,9 @@ import {splGuides,patternedGuide} from './spl-guides.js';
 const response=await fetch('./assets/spl/atlas.json');
 if(!response.ok)throw new Error('Unable to load the supplied SPL-PNL atlas');
 export const atlas=await response.json();
+const functionsResponse=await fetch('./assets/spl/functions.json');
+if(!functionsResponse.ok)throw new Error('Unable to load anatomical functions');
+const anatomicalFunctions=await functionsResponse.json();
 export const groupNames={
   cortex:'Cerebral cortex',deep:'Basal ganglia & limbic',thalamus:'Thalamic nuclei',
   hypothalamus:'Hypothalamus & endocrine',brainstem:'Brainstem',
@@ -41,12 +44,15 @@ export const regions=atlas.regions.map(source=>{
   const name=hemisphere==='midline'?title:`${titleCase(hemisphere)} ${title.charAt(0).toLowerCase()+title.slice(1)}`;
   const type=source.group==='cortex'?'cortex':'structure';
   const detail=guide.detail||`Original SPL-PNL model. ${source.ancestry.length?`Atlas groups: ${source.ancestry.join(' · ')}.`:''} Functions describe network associations rather than exclusive one-region functions.`;
+  const study=anatomicalFunctions[source.label];
+  if(!study)throw new Error(`Missing anatomical functions for atlas label ${source.label}`);
   return {
     ...source,...guide,color:source.color,group:source.group,type,title,name,hemisphere,
     key:base,guideFamily:guide.guideFamily||base,legacyID,
     lobe:guide.lobe||groupNames[source.group],
     category:`${groupNames[source.group]} · ${titleCase(hemisphere)}`,
-    short:guide.functions[0],detail,
+    short:guide.functions[0],detail,studyFunctions:study.functions,studyExample:study.example,
+    studyEvidence:study.evidence,studySources:study.sources,
     sourceURL:source.source.split('/').map(encodeURIComponent).join('/'),
     clues:[`${hemisphere==='midline'?'Midline anatomy':`${titleCase(hemisphere)} side`}: ${guide.clue.charAt(0).toLowerCase()+guide.clue.slice(1)}`],
     fact:`${title}: ${guide.description}`,

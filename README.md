@@ -67,6 +67,7 @@ Every loaded structure has an educational description, functions, example, and a
 - Rounds contain up to six questions; very small pools use shorter rounds rather than repeating the same region.
 - Flashcards use the same anatomical groups as quizzes. The card front shows the structure name; the reverse gives contextual function bullets and an example use.
 - Explore and library entries lead with explanatory function bullets and a visible example use; anatomical descriptions remain available as secondary context.
+- Function bullets and examples come from `SPL-PNL_Anatomical_Functions.tsv`, matched to the supplied models by their atlas identifiers and exported to `assets/spl/functions.json`. The TSV includes evidence descriptions and source URLs.
 - Focused practice: three questions for a selected region.
 - Visual questions render the actual supplied meshes with neighboring anatomy faded.
 - Distractors use matching laterality, exclude equivalent guide families, and avoid duplicate descriptions/functions/examples.
