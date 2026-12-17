@@ -46,7 +46,7 @@ export async function createBrain(onSelect){
     const light=new THREE.DirectionalLight(color,intensity);light.position.set(...position);scene.add(light);
   }
   const meshes=[],meshById=new Map(),neutral=new THREE.Color('#d9dce1');
-  let selected=DEFAULT,focus=false,showLabel=true,hemisphere='both',isolated=false,currentView='anterior',dirty=true,layer='whole',cortexOpacity=.12,quizHighlight=false;
+  let selected=DEFAULT,focus=false,showLabel=true,hemisphere='both',isolated=false,currentView='anterior',dirty=true,layer='whole',cortexOpacity=.12,quizHighlight=false,customPool=null,customPoolOption='';
   const enabledGroups=new Set(['deep','thalamus','hypothalamus','brainstem','cerebellum','tracts','ventricles','sulci']);
   let loaded=0;
   const packs=await Promise.all(atlas.packs.map(pack=>loadPack(pack,()=>{
@@ -80,8 +80,8 @@ export async function createBrain(onSelect){
   const visibleSide=r=>hemisphere==='both'||r.hemisphere===hemisphere||r.hemisphere==='midline';
   function syncUI(){
     document.querySelector('#hemisphere-select').value=hemisphere;
-    document.querySelector('#anatomy-layer').value=layer;
-    document.querySelector('#deep-controls').hidden=layer==='cortex';
+    document.querySelector('#anatomy-layer').value=customPoolOption||layer;
+    document.querySelector('#deep-controls').hidden=layer==='cortex'||!!customPool;
     document.querySelector('#opacity-control').hidden=layer!=='context'&&layer!=='whole';
     document.querySelector('#cortex-opacity').value=cortexOpacity;
     document.querySelector('#isolate-region').classList.toggle('active',isolated);
@@ -91,7 +91,7 @@ export async function createBrain(onSelect){
   function updateMaterials(){
     for(const mesh of meshes){
       const r=mesh.userData.region,active=r.id===selected,cortex=r.type==='cortex';
-      mesh.visible=visibleSide(r)&&(!isolated||active)&&(cortex?layer!=='deep':layer!=='cortex'&&enabledGroups.has(r.group));
+      mesh.visible=visibleSide(r)&&(!customPool||customPool.has(r.id))&&(!isolated||active)&&(cortex?layer!=='deep':layer!=='cortex'&&(customPool||enabledGroups.has(r.group)));
       const context=cortex&&(layer==='context'||layer==='whole');
       const dimmed=focus&&!active;
       const transparent=context||focus;

@@ -823,5 +823,234 @@ input[type="checkbox"],
 
 :root[data-theme="dark"] .viewer-card,
 :root[data-theme="dark"] .detail-card {
-  box-shadow: 0 1px 5px #0004;
+  box-shadow: none;
+}
+
+/* Quiet, editorial typography and flatter surfaces for a more scholarly feel. */
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --heading: "Charter", "Bitstream Charter", Georgia, "Times New Roman", serif;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+h1,
+.brand,
+.detail-card h2,
+.section-heading h2,
+.library-card h2,
+.quiz-setup h2,
+.question-card h2,
+.results h2,
+.history h2,
+dialog h2 {
+  font-family: var(--heading);
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 29px;
+  line-height: 1.2;
+}
+
+.detail-card h2 {
+  font-size: 25px;
+}
+
+.sidebar-note {
+  background: var(--bg);
+  border-color: var(--line);
+  border-radius: 3px;
+}
+
+.brand-icon {
+  border-radius: 3px;
+}
+
+.primary-btn {
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 3px;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.primary-btn:hover {
+  background: var(--ink);
+  filter: none;
+  opacity: .88;
+}
+
+.nav-item,
+.segmented,
+.segmented button,
+.region-tile,
+.mode-card,
+.answer,
+.outline-btn,
+.search-box,
+.quiz-setup,
+.question-card,
+.results,
+.stat-card,
+.history,
+.library-card,
+.flashcard-workspace,
+.flashcard-card,
+.slice-viewer {
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+.nav-item {
+  margin-bottom: 2px;
+  font-weight: 500;
+}
+
+.nav-item.active {
+  border-left: 2px solid var(--accent);
+  padding-left: 10px;
+  background: transparent;
+  color: var(--accent);
+}
+
+.nav-item:hover {
+  background: var(--bg);
+}
+
+.viewer-card,
+.detail-card,
+.region-tile,
+.library-card,
+.quiz-setup,
+.question-card,
+.results,
+.stat-card,
+.history,
+.mode-card {
+  box-shadow: none;
+}
+
+.viewer-card,
+.detail-card,
+.region-tile,
+.library-card,
+.quiz-setup,
+.question-card,
+.results,
+.stat-card,
+.history {
+  border-color: var(--line);
+}
+
+#brain-stage,
+:root[data-theme="dark"] #brain-stage {
+  background: var(--bg);
+}
+
+.region-tile {
+  transition: border-color .15s ease;
+}
+
+.region-tile:hover {
+  transform: none;
+  border-color: var(--accent-line);
+}
+
+.region-tile.selected {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  box-shadow: none;
+}
+
+.segmented {
+  background: var(--bg);
+  border-color: var(--line);
+}
+
+.segmented button {
+  border-radius: 2px;
+}
+
+.segmented button.selected {
+  box-shadow: none;
+  color: var(--ink);
+}
+
+.detail-tagline,
+.quiz-eyebrow,
+.mode-card svg,
+.library-card .text-btn,
+.saved,
+.score-ring {
+  color: var(--accent);
+}
+
+.function-tags span,
+.connection-card,
+.quiz-region-hint,
+.feedback {
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.connection-card,
+.quiz-region-hint {
+  background: var(--bg);
+}
+
+.mode-card.selected {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+}
+
+.question-bar > div {
+  background: var(--accent);
+}
+
+.score-ring {
+  border-color: var(--accent-line);
+}
+
+.accent-menu {
+  box-shadow: 0 4px 12px #0002;
+  border-radius: 3px;
+}
+
+:root[data-theme="dark"] .primary-btn {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+:root[data-theme="dark"] .primary-btn:hover {
+  background: var(--ink);
+  color: var(--bg);
+  filter: none;
+  opacity: .88;
+}
+
+:root[data-theme="dark"] .nav-item.active,
+:root[data-theme="dark"] .mode-card.selected {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+:root[data-theme="dark"] .nav-item.active {
+  background: transparent;
+}
+
+:root[data-theme="dark"] .region-category,
+:root[data-theme="dark"] .section-label,
+:root[data-theme="dark"] .eyebrow {
+  color: var(--accent);
 }
