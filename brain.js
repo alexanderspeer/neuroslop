@@ -46,8 +46,8 @@ export async function createBrain(onSelect){
     const light=new THREE.DirectionalLight(color,intensity);light.position.set(...position);scene.add(light);
   }
   const meshes=[],meshById=new Map(),neutral=new THREE.Color('#d9dce1');
-  let selected=DEFAULT,focus=false,showLabel=true,hemisphere='both',isolated=false,currentView='anterior',dirty=true,layer='deep',cortexOpacity=.12,quizHighlight=false;
-  const enabledGroups=new Set(['deep','thalamus','hypothalamus','brainstem']);
+  let selected=DEFAULT,focus=false,showLabel=true,hemisphere='both',isolated=false,currentView='anterior',dirty=true,layer='whole',cortexOpacity=.12,quizHighlight=false;
+  const enabledGroups=new Set(['deep','thalamus','hypothalamus','brainstem','cerebellum','tracts','ventricles','sulci']);
   let loaded=0;
   const packs=await Promise.all(atlas.packs.map(pack=>loadPack(pack,()=>{
     const message=document.querySelector('#model-loading span');
@@ -82,7 +82,7 @@ export async function createBrain(onSelect){
     document.querySelector('#hemisphere-select').value=hemisphere;
     document.querySelector('#anatomy-layer').value=layer;
     document.querySelector('#deep-controls').hidden=layer==='cortex';
-    document.querySelector('#opacity-control').hidden=layer!=='context';
+    document.querySelector('#opacity-control').hidden=layer!=='context'&&layer!=='whole';
     document.querySelector('#cortex-opacity').value=cortexOpacity;
     document.querySelector('#isolate-region').classList.toggle('active',isolated);
     document.querySelector('#isolate-region').setAttribute('aria-pressed',String(isolated));
@@ -92,7 +92,7 @@ export async function createBrain(onSelect){
     for(const mesh of meshes){
       const r=mesh.userData.region,active=r.id===selected,cortex=r.type==='cortex';
       mesh.visible=visibleSide(r)&&(!isolated||active)&&(cortex?layer!=='deep':layer!=='cortex'&&enabledGroups.has(r.group));
-      const context=cortex&&layer==='context';
+      const context=cortex&&(layer==='context'||layer==='whole');
       const dimmed=focus&&!active;
       const transparent=context||focus;
       const side=(context||dimmed)?THREE.FrontSide:THREE.DoubleSide;
@@ -123,7 +123,7 @@ export async function createBrain(onSelect){
     document.querySelectorAll('.orientation').forEach(el=>el.style.display=view==='lateral'&&hemisphere!=='right'?'':'none');
     dirty=true;
   }
-  updateMaterials();setView('anterior');
+    updateMaterials();setView('anterior');
   const label=document.querySelector('#brain-label');
   const resize=()=>{
     const {width,height}=host.getBoundingClientRect();if(!width||!height)return;
@@ -165,21 +165,30 @@ export async function createBrain(onSelect){
       selected=id;
       if(navigate){
         const r=region();
-        hemisphere=r.hemisphere==='midline'?'both':r.hemisphere;
+        if(layer!=='whole')hemisphere=r.hemisphere==='midline'?'both':r.hemisphere;
         if(r.type==='cortex')layer='cortex';
         else{if(layer==='cortex')layer='deep';if(r.group==='sulci')layer='context';enabledGroups.add(r.group);}
-        updateMaterials();setView(r.view,r.group==='head-neck');
+        updateMaterials();setView(layer==='whole'?'anterior':r.view,layer!=='whole'&&r.group==='head-neck');
       }else updateMaterials();
     },
     focus(value){focus=value;updateMaterials();},
     isolate(value){isolated=value;updateMaterials();setView(region().view,value||region().group==='head-neck');},
     labels(value){showLabel=value;dirty=true;},
     hemisphere(value){hemisphere=value;updateMaterials();setView(currentView,region().group==='head-neck');},
-    layer(value){layer=value;isolated=false;updateMaterials();setView(currentView,region().group==='head-neck');},
+    layer(value){
+      layer=value;isolated=false;
+      if(value==='whole'){
+        enabledGroups.clear();
+        ['deep','thalamus','hypothalamus','brainstem','cerebellum','tracts','ventricles','sulci'].forEach(g=>enabledGroups.add(g));
+        hemisphere='both';
+        currentView='anterior';
+      }
+      updateMaterials();setView(currentView,region().group==='head-neck');
+    },
     group(group,visible){if(visible)enabledGroups.add(group);else enabledGroups.delete(group);updateMaterials();},
     opacity(value){cortexOpacity=value;updateMaterials();},
     view(value){if(value==='medial'&&hemisphere==='both'&&region().hemisphere!=='midline'){hemisphere=region().hemisphere;updateMaterials();}setView(value,isolated||region().group==='head-neck');},
-    reset(){selected=DEFAULT;isolated=false;focus=false;hemisphere='both';layer='deep';enabledGroups.clear();['deep','thalamus','hypothalamus','brainstem'].forEach(g=>enabledGroups.add(g));updateMaterials();setView('anterior');},
+    reset(){selected=DEFAULT;isolated=false;focus=false;hemisphere='both';layer='whole';enabledGroups.clear();['deep','thalamus','hypothalamus','brainstem','cerebellum','tracts','ventricles','sulci'].forEach(g=>enabledGroups.add(g));updateMaterials();setView('anterior');},
     zoom(factor){camera.position.sub(controls.target).multiplyScalar(factor).add(controls.target);controls.update();dirty=true;},
     snapshot(id){
       const old={selected,focus,hemisphere,isolated,layer,quizHighlight,groups:[...enabledGroups],view:currentView,position:camera.position.clone(),target:controls.target.clone(),viewName:document.querySelector('#view-name').textContent};

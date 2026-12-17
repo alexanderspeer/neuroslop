@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f8fa">
+  <meta name="theme-color" content="#17191c">
   <title>SPL-PNL Brain Atlas</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="atlas.css">
@@ -18,15 +18,16 @@
 </head>
 <body>
   <aside class="sidebar">
-    <a class="brand" href="./"><span class="brand-icon">✳</span> neuroatlas<span class="brand-dot">.</span></a>
+    <a class="brand" href="./">SPL-PNL<span class="brand-dot">.</span></a>
     <div class="workspace-label">SPL-PNL · 2017</div>
     <nav>
       <button class="nav-item active" data-page="explore"><span data-icon="brain"></span> Brain explorer <span class="nav-arrow">↗</span></button>
+      <button class="nav-item" data-page="view"><span data-icon="slices"></span> MRI view</button>
       <button class="nav-item" data-page="library"><span data-icon="book"></span> Region library <span class="nav-count">328</span></button>
       <button class="nav-item" data-page="quiz"><span data-icon="quiz"></span> Practice & quizzes</button>
-      <button class="nav-item" data-page="progress"><span data-icon="chart"></span> My progress</button>
+      <button class="nav-item" data-page="progress"><span data-icon="chart"></span> Quiz results</button>
     </nav>
-    <div class="sidebar-note"><span class="note-kicker">QUICK PRACTICE</span><h3>Six questions</h3><p>Review anatomy and function<br>across the supplied atlas.</p><button id="daily">Start a quiz <span>→</span></button></div>
+    <div class="sidebar-note"><span class="note-kicker">QUIZ</span><h3>Six questions</h3><p>Review structures and<br>associated functions.</p><button id="daily">Start quiz <span>→</span></button></div>
     <div class="sidebar-bottom"><span class="avatar">SPL</span><div><strong>Single-subject atlas</strong><small>328 supplied models</small></div><span class="status-dot"></span></div>
   </aside>
   <main>
@@ -37,7 +38,7 @@
         <div class="explorer-layout">
           <section class="viewer-card">
             <div class="viewer-header"><div class="segmented"><button class="selected" id="view-3d">Atlas colors</button><button id="view-focus">Highlight region</button></div><span class="quality"><span></span> ORIGINAL SPL-PNL GEOMETRY</span></div>
-            <div class="anatomy-layer-row"><label>Explore<select id="anatomy-layer"><option value="deep">Deep anatomy · cortex hidden</option><option value="context">Deep anatomy + transparent cortex</option><option value="cortex">Cortical atlas</option></select></label><label id="opacity-control" hidden>Cortex opacity<input id="cortex-opacity" type="range" min="0" max="0.4" step="0.01" value="0.12" aria-label="Cortex opacity"></label></div>
+            <div class="anatomy-layer-row"><label>Explore<select id="anatomy-layer"><option value="whole">Whole brain · all brain structures</option><option value="deep">Deep anatomy · cortex hidden</option><option value="context">Deep anatomy + transparent cortex</option><option value="cortex">Cortical atlas</option></select></label><label id="opacity-control" hidden>Cortex opacity<input id="cortex-opacity" type="range" min="0" max="0.4" step="0.01" value="0.12" aria-label="Cortex opacity"></label></div>
             <div class="atlas-controls">
               <label>Side<select id="hemisphere-select"><option value="left">Left + midline</option><option value="right">Right + midline</option><option value="both" selected>Both + midline</option></select></label>
               <label>View<select id="camera-select"><option value="lateral">Lateral</option><option value="medial">Medial</option><option value="superior">Superior</option><option value="inferior">Inferior</option><option value="anterior">Anterior</option><option value="posterior">Posterior</option></select></label>
@@ -50,7 +51,7 @@
           <aside class="detail-card">
             <div class="detail-top"><span class="eyebrow">SELECTED STRUCTURE</span><button id="bookmark" class="icon-btn" aria-label="Save structure" data-icon="bookmark"></button></div>
             <div class="region-category"><span id="detail-dot"></span><span id="detail-category">CEREBRAL CORTEX</span></div>
-            <h2 id="detail-name">Caudate nucleus</h2><p id="detail-tagline" class="detail-tagline"></p>
+            <h2 id="detail-name">Caudate nucleus</h2>
             <div id="detail-description" class="detail-description"></div>
             <div class="section-label">ASSOCIATED FUNCTIONS</div><div id="detail-functions" class="function-tags"></div>
             <div class="connection-card"><div><strong>Example</strong><p id="detail-example"></p></div></div>
@@ -61,6 +62,43 @@
         <section class="region-section"><div class="section-heading"><div><h2>Structure index <span>328 models</span></h2><p>Filter by group or search names and associated functions.</p></div><button class="text-btn" id="open-library">Open library <span>→</span></button></div><div class="region-kind-tabs"><button data-region-kind="all">All · 328</button><button data-region-kind="cortex">Cortex · 70</button><button class="selected" data-region-kind="internal">Internal anatomy · 182</button><button data-region-kind="external">Head & neck · 76</button></div><div class="atlas-search-row"><div class="search-box"><span data-icon="search"></span><input id="atlas-search" aria-label="Find an anatomical structure" placeholder="Search names, anatomy, or functions"></div><select id="atlas-lobe" aria-label="Filter by anatomical group"><option value="">All anatomical groups</option></select><span id="atlas-results">182 structures</span></div><div id="region-grid" class="region-grid"></div></section>
         <div class="bottom-note"><span data-icon="info"></span> Source: brain-2017-01 · Original VTK geometry and atlas colors · 2,934,960 triangles <button id="source-info">Data & sources ↗</button></div>
       </div>
+      <section id="view-page" class="page">
+        <div class="slice-viewer">
+          <header class="slice-heading">
+            <div><h2>Orthogonal MRI slices</h2><p>Navigate the supplied 1 mm T1- and T2-weighted volumes.</p></div>
+            <label class="slice-sequence">Sequence
+              <select id="slice-sequence">
+                <option value="t1">T1-weighted</option>
+                <option value="t2">T2-weighted</option>
+              </select>
+            </label>
+          </header>
+          <div class="slice-plane-tabs" role="group" aria-label="Slice orientation">
+            <button class="selected" data-plane="axial">Axial / transverse</button>
+            <button data-plane="coronal">Coronal</button>
+            <button data-plane="sagittal">Sagittal</button>
+          </div>
+          <div class="slice-layout">
+            <div class="slice-display">
+              <div class="slice-orientation top" id="slice-top-label">ANTERIOR</div>
+              <div class="slice-orientation left" id="slice-left-label">R</div>
+              <div class="slice-orientation right" id="slice-right-label">L</div>
+              <div class="slice-orientation bottom" id="slice-bottom-label">POSTERIOR</div>
+              <canvas id="slice-canvas" width="256" height="256" aria-label="MRI cross-section"></canvas>
+              <div id="slice-loading" class="slice-loading">Loading MRI volume…</div>
+            </div>
+            <aside class="slice-controls">
+              <div class="slice-readout"><span id="slice-plane-name">Axial / transverse</span><strong id="slice-coordinate">Slice 128 / 256</strong></div>
+              <label class="slice-range-label" for="slice-slider"><span>Slice position</span><output id="slice-position">128</output></label>
+              <input id="slice-slider" type="range" min="0" max="255" value="128" step="1" aria-label="MRI slice position">
+              <label class="slice-range-label" for="slice-window"><span>Window / contrast</span><output id="slice-window-value">100%</output></label>
+              <input id="slice-window" type="range" min="50" max="200" value="100" step="5" aria-label="MRI window and contrast">
+              <p id="slice-details" class="slice-details">1 mm isotropic · SPL-PNL atlas</p>
+              <p class="slice-help">Use the slider or arrow keys to move through slices. Axial and transverse refer to the same plane.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
       <section id="library-page" class="page"><div class="library-toolbar"><div class="search-box"><span data-icon="search"></span><input id="region-search" placeholder="Search regions, functions, or definitions…" aria-label="Search regions"></div><button id="saved-filter" class="outline-btn">Saved regions</button></div><div id="library-grid"></div></section>
       <section id="quiz-page" class="page"><div id="quiz-content"></div></section>
       <section id="progress-page" class="page"><div id="progress-content"></div></section>
@@ -73,7 +111,7 @@
     <p>The active atlas comes entirely from <code>brain-2017-01</code>. Its registry defines <strong>328 distinct VTK models</strong>, with 1,552,777 vertices and 2,934,960 triangles. Three duplicate registry references are consolidated. The registry chooses the appropriate version where the folder contains alternate mesh files.</p>
     <p>The browser packs preserve supplied coordinates and normals; colors come from the atlas registry. Polygons and strips are triangulated for rendering; there is <strong>no smoothing, decimation, resampling, or synthesized geometry</strong>. A rigid axis change is used for display. Each region guide links to its original VTK file.</p>
     <p>Models include 70 cerebral cortical regions; 26 thalamic models; hypothalamic subdivisions; separate internal/external pallidal segments; red nucleus and substantia nigra; cerebellar lobules and deep nuclei; visual and limbic pathways; ventricular spaces; sulcal landmarks; and 76 head, neck, and eye structures.</p>
-    <p>Use <strong>Deep anatomy</strong>, <strong>transparent cortex</strong>, or <strong>Cortical atlas</strong>. Select a card to reveal its group, then use Highlight or Isolate for small or buried structures. All geometry remains in the supplied anatomical space; this atlas has no inflated-surface view.</p>
+    <p>Use <strong>Whole brain</strong> to show both hemispheres, transparent cortex, and all brain structure groups together. Head and neck models remain off. The other options show deep anatomy or the cortical atlas separately. Select a card to reveal a structure, then use Highlight or Isolate for small or buried regions. All geometry remains in the supplied anatomical space; this atlas has no inflated-surface view.</p>
     <p>Descriptions are educational summaries associated with the supplied labels. Anatomical subdivisions do not necessarily imply unique functions; named nuclei, spatial subdivisions, fiber tracts, fluid spaces, and muscles are distinguished in their guides. The atlas is derived from a single subject.</p>
     <p><a href="brain-2017-01/README.md" target="_blank" rel="noopener">Supplied atlas README and acknowledgements ↗</a><br><a href="brain-2017-01/LICENSE.md" target="_blank" rel="noopener">Supplied atlas license ↗</a><br><a href="http://www.spl.harvard.edu/publications/item/view/1265" target="_blank" rel="noopener">SPL-PNL atlas reference ↗</a></p>
     <p>Quiz history and saved regions remain on this device.</p>

@@ -46,6 +46,7 @@ The `assets/spl/atlas.json` manifest records source paths, SHA-256 hashes, alias
 
 - **Deep anatomy:** cortex hidden; choose anatomical groups independently.
 - **Transparent cortex:** use the native cortical meshes as spatial context, with adjustable opacity.
+- **Whole brain:** show both hemispheres, transparent cortex, and all brain structure groups together; head and neck models remain off.
 - **Cortical atlas:** explore the 70 supplied cortical regions.
 - Rotate, pan, zoom, switch anatomical views and sides, highlight, isolate, or use fullscreen.
 - Select a region card to reveal its group. Head/neck structures are framed individually because they extend outside the brain.
@@ -73,11 +74,15 @@ Every loaded structure has an educational description, functions, example, and a
 ```sh
 uv run --with vtk --with numpy python tools/import_spl_atlas.py
 uv run --with vtk --with numpy python tools/verify_spl_atlas.py
+uv run --with pynrrd --with numpy python tools/import_spl_volumes.py
+uv run --with pynrrd --with numpy python tools/verify_spl_volumes.py
 ```
 
 The previous generated geometry and conversion scripts remain on disk for provenance but are **not imported or fetched by the app**. Active geometry requests are exclusively under `assets/spl/`.
 
-The source package contains the detailed label map and per-label metadata in `brain-2017-01/labelinfo/`. Its volume and label-map assets are not required at runtime: the app displays the supplied 328 registered VTK surfaces directly.
+The source package contains the detailed label map and per-label metadata in `brain-2017-01/labelinfo/`. The 328-model 3D explorer displays the registered VTK surfaces directly; label-map volumes are not required. The separate MRI slice viewer loads the supplied 1 mm T1/T2 images on demand.
+
+The separate **MRI slices** viewer uses the supplied 1 mm resampled T1- and T2-weighted NRRD volumes. Browser copies are stored under `assets/spl/volumes/`; their voxel values, dimensions, source paths, and orientation metadata are retained. The viewer provides sagittal, coronal, and axial/transverse planes with slice-position and window/contrast controls. Volumes are loaded only when that viewer is opened.
 
 ## Attribution
 

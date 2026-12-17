@@ -14,7 +14,8 @@ const icons={
   expand:'<path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>',
   rotate:'<path d="M4 10a8 8 0 0 1 14-4l2 2m0-5v5h-5M20 14a8 8 0 0 1-14 4l-2-2m0 5v-5h5"/>',
   bookmark:'<path d="M6 3h12v18l-6-4-6 4V3Z"/>',
-  spark:'<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/>',
+   mixed:'<path d="M4 5h16v4H4zM4 11h16v4H4zM4 17h16v2H4z"/>',
+   slices:'<rect x="4" y="5" width="16" height="14" rx="1"/><path d="M8 5v14m8-14v14M4 9h16m-16 6h16"/>',
   search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
    eye:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',
@@ -64,7 +65,6 @@ function selectRegion(id,{navigate=true}={}){
   $('#detail-category').textContent=r.category.toUpperCase();
   $('#detail-dot').style.background=r.color;
   $('#detail-name').textContent=r.title;
-  $('#detail-tagline').textContent=r.tagline;
   $('#detail-description').textContent=r.description;
   if(r.detail){const note=document.createElement('span');note.className='anatomy-detail';note.textContent=r.detail;$('#detail-description').append(note);}
   const source=document.createElement('a');source.className='source-model';source.href=r.sourceURL;source.download=r.source.split('/').at(-1);source.textContent=`Supplied VTK · label ${r.label} ↗`;$('#detail-description').append(source);
@@ -101,16 +101,24 @@ selectRegion(selected);
 
 const pageCopy={
   explore:['Brain explorer','Brain atlas',`${counts.total} labeled structures · cortical, subcortical, and head-and-neck anatomy.`],
+  view:['MRI slices','MRI slice viewer','T1- and T2-weighted MRI · 1 mm isotropic volumes · sagittal, coronal, and axial planes.'],
   library:['Region library','Structure index',`${counts.total} anatomical models with descriptions and associated functions.`],
-  quiz:['Practice & quizzes','Practice and quizzes','Choose a quiz format and anatomical group.'],
-  progress:['My progress','Learning progress','Quiz results and structures answered correctly.']
+  quiz:['Practice & quizzes','Practice and quizzes','Select a quiz format and anatomical group.'],
+  progress:['Quiz results','Quiz results','Scores and correctly identified structures.']
 };
+let sliceViewerStarted=false;
 function showPage(name){
   page=name;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===`${name}-page`));
   document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
   const [crumb,title,subtitle]=pageCopy[name];$('#breadcrumb').textContent=crumb;$('#page-title').textContent=title;$('#page-subtitle').textContent=subtitle;
-  $('#start-quiz').style.display=name==='quiz'?'none':'flex';
+  $('#start-quiz').style.display=name==='quiz'||name==='view'?'none':'flex';
   if(name==='library')renderLibrary();if(name==='progress')renderProgress();
+  if(name==='view'&&!sliceViewerStarted){
+    sliceViewerStarted=true;
+    import('./slice-viewer.js').then(({createSliceViewer})=>createSliceViewer()).catch(error=>{
+      const loading=$('#slice-loading');loading.hidden=false;loading.textContent=error.message||'MRI viewer could not be initialized.';
+    });
+  }
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function openQuiz(scope=null){quizScope=scope;quizMode=scope?'functions':'mixed';showPage('quiz');renderSetup();}
@@ -131,7 +139,7 @@ $('#anatomy-layer').onchange=e=>{
   const value=e.target.value,current=regions.find(r=>r.id===selected);
   brain?.layer(value);
   if(value==='cortex'&&current.type!=='cortex')selectRegion('spl-1024');
-  if(value!=='cortex'&&current.type==='cortex')selectRegion('spl-11');
+  if((value!=='cortex'&&current.type==='cortex')||(value==='whole'&&current.group==='head-neck'))selectRegion('spl-11');
   brain?.layer(value);
 };
 $('#cortex-opacity').oninput=e=>brain?.opacity(Number(e.target.value));
@@ -147,7 +155,7 @@ $('#info-dialog').addEventListener('click',e=>{if(e.target===$('#info-dialog')){
 function renderLibrary(){
   const query=$('#region-search').value.toLowerCase().trim();
   const filtered=regions.filter(r=>(!savedOnly||state.saved.includes(r.id))&&[r.name,r.key,r.lobe,r.description,...r.functions].join(' ').toLowerCase().includes(query));
-  $('#library-grid').innerHTML=filtered.map(r=>`<article class="library-card"><div class="library-card-top">${art(r)}<button class="icon-btn ${state.saved.includes(r.id)?'saved':''}" data-save="${r.id}" aria-label="${state.saved.includes(r.id)?'Unsave':'Save'} ${r.name}" aria-pressed="${state.saved.includes(r.id)}">${icon('bookmark')}</button></div><h2>${r.name}</h2><div class="eyebrow">${r.category}</div><p>${r.description}</p><div class="function-tags">${r.functions.map(f=>`<span>${f}</span>`).join('')}</div><p><strong>In everyday life</strong><br>${r.example}</p><button class="text-btn" data-explore="${r.id}">Explore in 3D ↗</button></article>`).join('')||'<div class="empty-state">No regions found. Try another search or save a region in the explorer.</div>';
+    $('#library-grid').innerHTML=filtered.map(r=>`<article class="library-card"><div class="library-card-top">${art(r)}<button class="icon-btn ${state.saved.includes(r.id)?'saved':''}" data-save="${r.id}" aria-label="${state.saved.includes(r.id)?'Unsave':'Save'} ${r.name}" aria-pressed="${state.saved.includes(r.id)}">${icon('bookmark')}</button></div><h2>${r.name}</h2><div class="eyebrow">${r.category}</div><p>${r.description}</p><div class="function-tags">${r.functions.map(f=>`<span>${f}</span>`).join('')}</div><p><strong>Example</strong><br>${r.example}</p><button class="text-btn" data-explore="${r.id}">View in 3D →</button></article>`).join('')||'<div class="empty-state">No structures found. Change the search or filter.</div>';
   document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>toggleSave(b.dataset.save));
   document.querySelectorAll('[data-explore]').forEach(b=>b.onclick=()=>{showPage('explore');selectRegion(b.dataset.explore);});
 }
@@ -156,7 +164,7 @@ $('#saved-filter').onclick=()=>{savedOnly=!savedOnly;$('#saved-filter').classLis
 
 function renderSetup(){
   const scope=regions.find(r=>r.id===quizScope);
-    $('#quiz-content').innerHTML=`<div class="quiz-setup"><div class="quiz-eyebrow">PRACTICE</div><h2>${scope?`Review ${scope.name.toLowerCase()}.`:'Choose a quiz format.'}</h2><p>${scope?'Three questions about this structure and its associated functions.':'328 structures: cortical regions, nuclei, pathways, cerebellar lobules, sulci, and head-and-neck anatomy.'}</p>${scope?`<div class="quiz-region-hint">Focused quiz · ${scope.name} · 3 questions<br>Identify the structure, definition, and associated functions.</div>`:`<div class="mode-grid"><button class="mode-card ${quizMode==='visual'?'selected':''}" data-mode="visual">${icon('eye')}<strong>Structure identification</strong><p>Identify a highlighted SPL-PNL model.</p></button><button class="mode-card ${quizMode==='functions'?'selected':''}" data-mode="functions">${icon('book')}<strong>Function and anatomy</strong><p>Match an anatomical description to its model.</p></button><button class="mode-card ${quizMode==='mixed'?'selected':''}" data-mode="mixed">${icon('spark')}<strong>Mixed quiz</strong><p>Combine model identification and anatomy questions.</p></button></div>`}<div class="quiz-start-row"><span>${scope?'3':'6'} questions <span style="padding:0 7px">·</span> Untimed</span><button class="primary-btn" id="begin-quiz">Begin <span>→</span></button></div></div>`;
+    $('#quiz-content').innerHTML=`<div class="quiz-setup"><div class="quiz-eyebrow">PRACTICE</div><h2>${scope?`Review ${scope.name.toLowerCase()}.`:'Choose a quiz format.'}</h2><p>${scope?'Three questions about this structure and its associated functions.':'328 structures: cortical regions, nuclei, pathways, cerebellar lobules, sulci, and head-and-neck anatomy.'}</p>${scope?`<div class="quiz-region-hint">Focused quiz · ${scope.name} · 3 questions<br>Identify the structure, definition, and associated functions.</div>`:`<div class="mode-grid"><button class="mode-card ${quizMode==='visual'?'selected':''}" data-mode="visual">${icon('eye')}<strong>Structure identification</strong><p>Identify a highlighted SPL-PNL model.</p></button><button class="mode-card ${quizMode==='functions'?'selected':''}" data-mode="functions">${icon('book')}<strong>Function and anatomy</strong><p>Match an anatomical description to its model.</p></button><button class="mode-card ${quizMode==='mixed'?'selected':''}" data-mode="mixed">${icon('mixed')}<strong>Mixed quiz</strong><p>Combine model identification and anatomy questions.</p></button></div>`}<div class="quiz-start-row"><span>${scope?'3':'6'} questions <span style="padding:0 7px">·</span> Untimed</span><button class="primary-btn" id="begin-quiz">Begin <span>→</span></button></div></div>`;
   document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{quizMode=b.dataset.mode;renderSetup();});
   $('#begin-quiz').onclick=startQuiz;
   if(!scope){
@@ -188,7 +196,7 @@ function startQuiz(){
     questions=[
       {region:scope,type:'focused',prompt:`Which description best fits the ${scope.name.toLowerCase()}?`,choices:shuffle([scope,...others].map(r=>({id:r.id,text:r.description})))},
       {region:scope,type:'focused',prompt:`Which set of functions is associated with the ${scope.name.toLowerCase()}?`,choices:shuffle([scope,...others].map(r=>({id:r.id,text:r.functions.slice(0,3).join(', ')})))},
-      {region:scope,type:'focused',prompt:`Which everyday example best illustrates the role of the ${scope.name.toLowerCase()}?`,choices:shuffle([scope,...others].map(r=>({id:r.id,text:r.example})))}
+      {region:scope,type:'focused',prompt:`Which example is associated with the ${scope.name.toLowerCase()}?`,choices:shuffle([scope,...others].map(r=>({id:r.id,text:r.example})))}
     ];
   }else{
     questions=shuffle(regions.filter(r=>inPool(r,quizPool))).slice(0,6).map((r,i)=>({
@@ -220,14 +228,14 @@ function answerQuestion(id){
   const q=questions[questionIndex],correct=id===q.region.id;
   answers.push({region:q.region.id,correct,chosen:id,prompt:q.type==='visual'?'Identify the highlighted region':q.prompt});
   document.querySelectorAll('[data-answer]').forEach(b=>{b.disabled=true;if(b.dataset.answer===q.region.id)b.classList.add('correct');else if(b.dataset.answer===id)b.classList.add('incorrect');});
-  $('#answer-feedback').innerHTML=`<div class="feedback"><strong>${correct?'✓ That’s right. A new connection made.':`Not quite. ${q.type==='focused'?'The correct answer is highlighted above.':`That’s the ${q.region.name.toLowerCase()}.`}`}</strong>${q.region.fact}</div><button id="next-question" class="primary-btn next-question">${questionIndex===questions.length-1?'See my results':'Next question'} <span>→</span></button>`;
+  $('#answer-feedback').innerHTML=`<div class="feedback"><strong>${correct?'Correct.':`Incorrect. ${q.type==='focused'?'The correct answer is shown above.':`The answer is ${q.region.name.toLowerCase()}.`}`}</strong>${q.region.fact}</div><button id="next-question" class="primary-btn next-question">${questionIndex===questions.length-1?'View results':'Next question'} <span>→</span></button>`;
   $('#next-question').onclick=()=>{if(++questionIndex<questions.length)renderQuestion();else finishQuiz();};
 }
 function finishQuiz(){
   const score=answers.filter(a=>a.correct).length;
   state.history.push({date:new Date().toISOString(),score,total:questions.length,mode:quizScope?'Focused practice':quizMode==='mixed'?'Mixed practice':quizMode==='visual'?'Visual identification':'Brain functions',answers:[...answers]});
   persist();
-  $('#quiz-content').innerHTML=`<div class="results"><div class="quiz-eyebrow">ONE STEP CLOSER TO KNOWING YOUR MIND</div><div class="score-ring">${score}<span style="font-size:13px;color:#ab9c91;margin-top:-28px">of ${questions.length}</span></div><h2>${score===questions.length?'Beautifully connected.':score>=questions.length/2?'Your knowledge is taking shape.':'Every connection starts somewhere.'}</h2><p>${score===questions.length?'A perfect round. Keep exploring to make those connections stick.':'Review the connections below, then give it another go.'}<br>${saveFailed?'Results kept for this session.':'Your results have been saved on this device.'}</p><div class="results-buttons"><button class="primary-btn" id="again">Practice again ↗</button><button class="outline-btn" id="back-explore">Back to the atlas</button></div><div class="review-list">${answers.map(a=>{const r=regions.find(x=>x.id===a.region);return `<div class="review-row"><span class="${a.correct?'good':'bad'}">${a.correct?'✓ Correct':'↻ Review'}</span> · <strong>${r.name}</strong><br>${r.fact}</div>`;}).join('')}</div></div>`;
+  $('#quiz-content').innerHTML=`<div class="results"><div class="quiz-eyebrow">QUIZ RESULTS</div><div class="score-ring">${score}<span style="font-size:13px;color:#ab9c91;margin-top:-28px">of ${questions.length}</span></div><h2>${score} of ${questions.length} correct</h2><p>Review the answers below. ${saveFailed?'Results are available for this session.':'Results are saved on this device.'}</p><div class="results-buttons"><button class="primary-btn" id="again">Repeat quiz →</button><button class="outline-btn" id="back-explore">Back to atlas</button></div><div class="review-list">${answers.map(a=>{const r=regions.find(x=>x.id===a.region);return `<div class="review-row"><span class="${a.correct?'good':'bad'}">${a.correct?'✓ Correct':'↻ Review'}</span> · <strong>${r.name}</strong><br>${r.fact}</div>`;}).join('')}</div></div>`;
   $('#again').onclick=renderSetup;$('#back-explore').onclick=()=>showPage('explore');
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -238,7 +246,7 @@ function renderProgress(){
     const available=regions.filter(r=>r.group===group),learned=available.filter(r=>known.has(r.id)).length;
     return `<div class="coverage-row"><span>${name}</span><span>${learned} / ${available.length}</span><span class="coverage-track"><i style="width:${available.length?learned/available.length*100:0}%"></i></span></div>`;
   }).join('');
-  $('#progress-content').innerHTML=`<div class="stats-grid"><div class="stat-card"><p>QUIZZES COMPLETED</p><strong>${state.history.length}</strong></div><div class="stat-card"><p>OVERALL ACCURACY</p><strong>${total?Math.round(correct/total*100)+'%':'—'}</strong></div><div class="stat-card"><p>STRUCTURES ANSWERED CORRECTLY</p><strong>${known.size}<span style="font-size:16px;color:#b2b8c0"> / ${regions.length}</span></strong></div></div><section class="history atlas-coverage"><h2>Explore your coverage</h2><p>Quiz history follows anatomical identities. Equivalent older region IDs map to their matching SPL model.</p>${byGroup}</section><section class="history"><h2>Your learning journey</h2>${state.history.length?state.history.slice().reverse().slice(0,20).map(h=>`<div class="history-row"><span>${new Date(h.date).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</span><span>${h.mode}</span><strong>${h.score} / ${h.total}</strong></div>`).join(''):'<div class="empty-state">Your first connection is waiting.<br>Take a quiz to start your learning journey.</div>'}<button id="progress-practice" class="primary-btn">Keep practicing ↗</button></section>`;
+  $('#progress-content').innerHTML=`<div class="stats-grid"><div class="stat-card"><p>QUIZZES COMPLETED</p><strong>${state.history.length}</strong></div><div class="stat-card"><p>OVERALL ACCURACY</p><strong>${total?Math.round(correct/total*100)+'%':'—'}</strong></div><div class="stat-card"><p>STRUCTURES ANSWERED CORRECTLY</p><strong>${known.size}<span style="font-size:16px;color:#b2b8c0"> / ${regions.length}</span></strong></div></div><section class="history atlas-coverage"><h2>Coverage by group</h2><p>Correct answers are grouped by anatomical category.</p>${byGroup}</section><section class="history"><h2>Quiz history</h2>${state.history.length?state.history.slice().reverse().slice(0,20).map(h=>`<div class="history-row"><span>${new Date(h.date).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</span><span>${h.mode}</span><strong>${h.score} / ${h.total}</strong></div>`).join(''):'<div class="empty-state">No quiz results yet.</div>'}<button id="progress-practice" class="primary-btn">Start a quiz →</button></section>`;
   $('#progress-practice').onclick=()=>openQuiz();
 }
 

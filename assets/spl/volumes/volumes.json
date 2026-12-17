@@ -1,0 +1,92 @@
+{
+  "format": "SPLV",
+  "version": 1,
+  "volumes": [
+    {
+      "id": "t1",
+      "name": "T1-weighted MRI",
+      "file": "t1-1mm.bin.gz",
+      "sha256": "fb55127d702f6d45783724d79992c0d017388b7b3d507997dd01e9b57e0270c0",
+      "source": "brain-2017-01/volumes/imaging/A1_grayT1-1mm_resample.nrrd",
+      "sourceSHA256": "1fdb69d9a544916bef324ebf600016f41d03d364999c26a863a53cab6c438b51",
+      "dimensions": [
+        256,
+        256,
+        256
+      ],
+      "type": "int16",
+      "space": "left-posterior-superior",
+      "spaceDirections": [
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "spaceOrigin": [
+        -127.5,
+        -127.5,
+        127.5
+      ],
+      "window": [
+        2.0,
+        825.0
+      ],
+      "voxelOrder": "NRRD axis 0 fastest: offset = i + nx * (j + ny * k)",
+      "coordinateNote": "Source coordinates are LPS; the header directions are retained for patient orientation."
+    },
+    {
+      "id": "t2",
+      "name": "T2-weighted MRI",
+      "file": "t2-1mm.bin.gz",
+      "sha256": "8b2b5689a02e625bbb7cf8a6aa349b21a976971f4bfef7f7f9106ed572c902b4",
+      "source": "brain-2017-01/volumes/imaging/A1_grayT2-1mm_resample.nrrd",
+      "sourceSHA256": "03c08f2fa60c9e538ab496b97e0caf7920c5045f2581209654fb8f2bd48e6f25",
+      "dimensions": [
+        256,
+        256,
+        256
+      ],
+      "type": "int16",
+      "space": "left-posterior-superior",
+      "spaceDirections": [
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "spaceOrigin": [
+        -127.5,
+        -127.5,
+        127.5
+      ],
+      "window": [
+        1.0,
+        337.0
+      ],
+      "voxelOrder": "NRRD axis 0 fastest: offset = i + nx * (j + ny * k)",
+      "coordinateNote": "Source coordinates are LPS; the header directions are retained for patient orientation."
+    }
+  ]
+}
