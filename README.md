@@ -65,7 +65,8 @@ Every loaded structure has an educational description, functions, example, and a
 - Spatial hypothalamic labels are not falsely described as individual microscopic nuclei; the combined FaGE label remains combined.
 - Quiz sets target cortical regions (including frontal, parietal, temporal, occipital, limbic, and insular cortex) or specific subcortical groups such as basal ganglia, limbic system, thalamus, hypothalamus, brainstem, and cerebellum. Pathways, ventricles, sulcal landmarks, and all-brain review are also available.
 - Rounds contain up to six questions; very small pools use shorter rounds rather than repeating the same region.
-- Flashcards use the same anatomical groups as quizzes. The card front shows the structure name; the reverse shows its definition.
+- Flashcards use the same anatomical groups as quizzes. The card front shows the structure name; the reverse lists its main functions as bullets.
+- Explore and library entries lead with concise function bullets; the original anatomical descriptions remain available as secondary context.
 - Focused practice: three questions for a selected region.
 - Visual questions render the actual supplied meshes with neighboring anatomy faded.
 - Distractors use matching laterality, exclude equivalent guide families, and avoid duplicate descriptions/functions/examples.
@@ -76,15 +77,11 @@ Every loaded structure has an educational description, functions, example, and a
 ```sh
 uv run --with vtk --with numpy python tools/import_spl_atlas.py
 uv run --with vtk --with numpy python tools/verify_spl_atlas.py
-uv run --with pynrrd --with numpy python tools/import_spl_volumes.py
-uv run --with pynrrd --with numpy python tools/verify_spl_volumes.py
 ```
 
 The previous generated geometry and conversion scripts remain on disk for provenance but are **not imported or fetched by the app**. Active geometry requests are exclusively under `assets/spl/`.
 
-The source package contains the detailed label map and per-label metadata in `brain-2017-01/labelinfo/`. The 328-model 3D explorer displays the registered VTK surfaces directly; label-map volumes are not required. The separate MRI slice viewer loads the supplied 1 mm T1/T2 images on demand.
-
-The separate **MRI slices** viewer uses the supplied 1 mm resampled T1- and T2-weighted NRRD volumes. Browser copies are stored under `assets/spl/volumes/`; their voxel values, dimensions, source paths, and orientation metadata are retained. The viewer provides sagittal, coronal, and axial/transverse planes with slice-position and window/contrast controls. Volumes are loaded only when that viewer is opened.
+The source package contains the detailed label map and per-label metadata in `brain-2017-01/labelinfo/`. The app focuses on the 328-model 3D atlas; label-map volumes are not required by the app.
 
 ## Attribution
 

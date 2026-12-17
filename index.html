@@ -22,7 +22,6 @@
     <div class="workspace-label">SPL-PNL · 2017</div>
     <nav>
       <button class="nav-item active" data-page="explore"><span data-icon="brain"></span> Brain explorer <span class="nav-arrow">↗</span></button>
-      <button class="nav-item" data-page="view"><span data-icon="slices"></span> MRI view</button>
       <button class="nav-item" data-page="library"><span data-icon="book"></span> Region library <span class="nav-count">328</span></button>
       <button class="nav-item" data-page="quiz"><span data-icon="quiz"></span> Practice & quizzes</button>
       <button class="nav-item" data-page="flashcards"><span data-icon="cards"></span> Flashcards</button>
@@ -53,9 +52,9 @@
             <div class="detail-top"><span class="eyebrow">SELECTED STRUCTURE</span><button id="bookmark" class="icon-btn" aria-label="Save structure" data-icon="bookmark"></button></div>
             <div class="region-category"><span id="detail-dot"></span><span id="detail-category">CEREBRAL CORTEX</span></div>
             <h2 id="detail-name">Caudate nucleus</h2>
-            <div id="detail-description" class="detail-description"></div>
-            <div class="section-label">ASSOCIATED FUNCTIONS</div><div id="detail-functions" class="function-tags"></div>
-            <div class="connection-card"><div><strong>Example</strong><p id="detail-example"></p></div></div>
+            <div class="section-label">MAIN FUNCTIONS</div>
+            <ul id="detail-functions" class="region-function-list"></ul>
+            <details class="region-context"><summary>Definition and example</summary><div id="detail-description" class="detail-description"></div><p id="detail-example"></p></details>
             <button id="quiz-region" class="outline-btn">Quiz this structure <span>→</span></button>
             <div class="detail-pagination"><span><b id="region-number">01</b> / <span id="total-regions">328</span> structures</span><div><button id="prev-region" aria-label="Previous region">←</button><button id="next-region" aria-label="Next region">→</button></div></div>
           </aside>
@@ -63,43 +62,6 @@
         <section class="region-section"><div class="section-heading"><div><h2>Structure index <span>328 models</span></h2><p>Filter by group or search names and associated functions.</p></div><button class="text-btn" id="open-library">Open library <span>→</span></button></div><div class="region-kind-tabs"><button data-region-kind="all">All · 328</button><button data-region-kind="cortex">Cortex · 70</button><button class="selected" data-region-kind="internal">Internal anatomy · 182</button><button data-region-kind="external">Head & neck · 76</button></div><div class="atlas-search-row"><div class="search-box"><span data-icon="search"></span><input id="atlas-search" aria-label="Find an anatomical structure" placeholder="Search names, anatomy, or functions"></div><select id="atlas-lobe" aria-label="Filter by anatomical group"><option value="">All anatomical groups</option></select><span id="atlas-results">182 structures</span></div><div id="region-grid" class="region-grid"></div></section>
         <div class="bottom-note"><span data-icon="info"></span> Source: brain-2017-01 · Original VTK geometry and atlas colors · 2,934,960 triangles <button id="source-info">Data & sources ↗</button></div>
       </div>
-      <section id="view-page" class="page">
-        <div class="slice-viewer">
-          <header class="slice-heading">
-            <div><h2>Orthogonal MRI slices</h2><p>Navigate the supplied 1 mm T1- and T2-weighted volumes.</p></div>
-            <label class="slice-sequence">Sequence
-              <select id="slice-sequence">
-                <option value="t1">T1-weighted</option>
-                <option value="t2">T2-weighted</option>
-              </select>
-            </label>
-          </header>
-          <div class="slice-plane-tabs" role="group" aria-label="Slice orientation">
-            <button class="selected" data-plane="axial">Axial / transverse</button>
-            <button data-plane="coronal">Coronal</button>
-            <button data-plane="sagittal">Sagittal</button>
-          </div>
-          <div class="slice-layout">
-            <div class="slice-display">
-              <div class="slice-orientation top" id="slice-top-label">ANTERIOR</div>
-              <div class="slice-orientation left" id="slice-left-label">R</div>
-              <div class="slice-orientation right" id="slice-right-label">L</div>
-              <div class="slice-orientation bottom" id="slice-bottom-label">POSTERIOR</div>
-              <canvas id="slice-canvas" width="256" height="256" aria-label="MRI cross-section"></canvas>
-              <div id="slice-loading" class="slice-loading">Loading MRI volume…</div>
-            </div>
-            <aside class="slice-controls">
-              <div class="slice-readout"><span id="slice-plane-name">Axial / transverse</span><strong id="slice-coordinate">Slice 128 / 256</strong></div>
-              <label class="slice-range-label" for="slice-slider"><span>Slice position</span><output id="slice-position">128</output></label>
-              <input id="slice-slider" type="range" min="0" max="255" value="128" step="1" aria-label="MRI slice position">
-              <label class="slice-range-label" for="slice-window"><span>Window / contrast</span><output id="slice-window-value">100%</output></label>
-              <input id="slice-window" type="range" min="50" max="200" value="100" step="5" aria-label="MRI window and contrast">
-              <p id="slice-details" class="slice-details">1 mm isotropic · SPL-PNL atlas</p>
-              <p class="slice-help">Use the slider or arrow keys to move through slices. Axial and transverse refer to the same plane.</p>
-            </aside>
-          </div>
-        </div>
-      </section>
       <section id="flashcards-page" class="page">
         <div class="flashcard-workspace">
           <div class="flashcard-toolbar">
@@ -110,11 +72,11 @@
           </div>
           <button id="flashcard-card" class="flashcard-card" type="button" aria-pressed="false">
             <span id="flashcard-face">STRUCTURE</span>
-            <strong id="flashcard-text"></strong>
+            <div id="flashcard-text"></div>
           </button>
           <div class="flashcard-actions">
             <button id="flashcard-previous" class="outline-btn">← Previous</button>
-            <button id="flashcard-flip" class="primary-btn">Show definition</button>
+            <button id="flashcard-flip" class="primary-btn">Show functions</button>
             <button id="flashcard-next" class="outline-btn">Next →</button>
             <button id="flashcard-shuffle" class="text-btn">Shuffle cards</button>
           </div>

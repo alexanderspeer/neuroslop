@@ -151,6 +151,8 @@ let activeExplorePool=null;
 $('#deep-controls').innerHTML='<span>SHOW</span>'+Object.entries(groupNames).filter(([key])=>key!=='cortex').map(([key,name])=>`<label><input type="checkbox" data-structure-group="${key}" ${['deep','thalamus','hypothalamus','brainstem'].includes(key)?'checked':''}> ${name}</label>`).join('');
 document.querySelectorAll('[data-region-kind]').forEach(b=>b.textContent=({all:`All · ${counts.total}`,cortex:`Cortex · ${counts.cortex}`,internal:`Internal anatomy · ${counts.internal}`,external:`Head & neck · ${counts.external}`})[b.dataset.regionKind]);
 function art(r){return `<div class="region-art" style="--region-color:${r.color}">${brainArt}</div>`;}
+const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const functionBullets=r=>`<ul class="region-function-list">${r.functions.map(f=>`<li>${escapeHTML(f)}</li>`).join('')}</ul>`;
 function selectRegion(id,{navigate=true}={}){
   const r=regions.find(r=>r.id===id);if(!r)return;
   selected=id;
@@ -160,7 +162,7 @@ function selectRegion(id,{navigate=true}={}){
   $('#detail-description').textContent=r.description;
   if(r.detail){const note=document.createElement('span');note.className='anatomy-detail';note.textContent=r.detail;$('#detail-description').append(note);}
   const source=document.createElement('a');source.className='source-model';source.href=r.sourceURL;source.download=r.source.split('/').at(-1);source.textContent=`Supplied VTK · label ${r.label} ↗`;$('#detail-description').append(source);
-  $('#detail-functions').innerHTML=r.functions.map(f=>`<span>${f}</span>`).join('');
+   $('#detail-functions').innerHTML=r.functions.map(f=>`<li>${escapeHTML(f)}</li>`).join('');
   $('#detail-example').textContent=r.example;
   $('#region-number').textContent=String(regions.indexOf(r)+1).padStart(2,'0');
   $('#brain-label b').textContent=r.name;
@@ -193,26 +195,18 @@ selectRegion(selected);
 
 const pageCopy={
   explore:['Brain explorer','Brain atlas',`${counts.total} labeled structures · cortical, subcortical, and head-and-neck anatomy.`],
-  view:['MRI slices','MRI slice viewer','T1- and T2-weighted MRI · 1 mm isotropic volumes · sagittal, coronal, and axial planes.'],
   library:['Region library','Structure index',`${counts.total} anatomical models with descriptions and associated functions.`],
   quiz:['Practice & quizzes','Practice and quizzes','Select a quiz format and anatomical group.'],
-  flashcards:['Flashcards','Flashcards','Review names and definitions by anatomical group.'],
+  flashcards:['Flashcards','Flashcards','Review structure names and their main functions by anatomical group.'],
   progress:['Quiz results','Quiz results','Scores and correctly identified structures.']
 };
-let sliceViewerStarted=false;
 function showPage(name){
   page=name;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===`${name}-page`));
   document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
   const [crumb,title,subtitle]=pageCopy[name];$('#breadcrumb').textContent=crumb;$('#page-title').textContent=title;$('#page-subtitle').textContent=subtitle;
-  $('#start-quiz').style.display=name==='quiz'||name==='view'||name==='flashcards'?'none':'flex';
+  $('#start-quiz').style.display=name==='quiz'||name==='flashcards'?'none':'flex';
   if(name==='library')renderLibrary();if(name==='progress')renderProgress();
   if(name==='flashcards')renderFlashcards();
-  if(name==='view'&&!sliceViewerStarted){
-    sliceViewerStarted=true;
-    import('./slice-viewer.js').then(({createSliceViewer})=>createSliceViewer()).catch(error=>{
-      const loading=$('#slice-loading');loading.hidden=false;loading.textContent=error.message||'MRI viewer could not be initialized.';
-    });
-  }
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function openQuiz(scope=null){quizScope=scope;quizMode=scope?'functions':'mixed';showPage('quiz');renderSetup();}
@@ -260,7 +254,7 @@ $('#info-dialog').addEventListener('click',e=>{if(e.target===$('#info-dialog')){
 function renderLibrary(){
   const query=$('#region-search').value.toLowerCase().trim();
   const filtered=regions.filter(r=>(!savedOnly||state.saved.includes(r.id))&&[r.name,r.key,r.lobe,r.description,...r.functions].join(' ').toLowerCase().includes(query));
-    $('#library-grid').innerHTML=filtered.map(r=>`<article class="library-card"><div class="library-card-top">${art(r)}<button class="icon-btn ${state.saved.includes(r.id)?'saved':''}" data-save="${r.id}" aria-label="${state.saved.includes(r.id)?'Unsave':'Save'} ${r.name}" aria-pressed="${state.saved.includes(r.id)}">${icon('bookmark')}</button></div><h2>${r.name}</h2><div class="eyebrow">${r.category}</div><p>${r.description}</p><div class="function-tags">${r.functions.map(f=>`<span>${f}</span>`).join('')}</div><p><strong>Example</strong><br>${r.example}</p><button class="text-btn" data-explore="${r.id}">View in 3D →</button></article>`).join('')||'<div class="empty-state">No structures found. Change the search or filter.</div>';
+    $('#library-grid').innerHTML=filtered.map(r=>`<article class="library-card"><div class="library-card-top">${art(r)}<button class="icon-btn ${state.saved.includes(r.id)?'saved':''}" data-save="${r.id}" aria-label="${state.saved.includes(r.id)?'Unsave':'Save'} ${r.name}" aria-pressed="${state.saved.includes(r.id)}">${icon('bookmark')}</button></div><h2>${r.name}</h2><div class="eyebrow">${r.category}</div><div class="study-label">MAIN FUNCTIONS</div>${functionBullets(r)}<details class="region-context"><summary>Definition and example</summary><p>${escapeHTML(r.description)}</p><p><strong>Example</strong><br>${escapeHTML(r.example)}</p></details><button class="text-btn" data-explore="${r.id}">View in 3D →</button></article>`).join('')||'<div class="empty-state">No structures found. Change the search or filter.</div>';
   document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>toggleSave(b.dataset.save));
   document.querySelectorAll('[data-explore]').forEach(b=>b.onclick=()=>{showPage('explore');selectRegion(b.dataset.explore);});
 }
@@ -301,10 +295,10 @@ function renderFlashcards(){
   card.disabled=!region;
   card.classList.toggle('is-flipped',flashcardFlipped);
   card.setAttribute('aria-pressed',String(flashcardFlipped));
-  $('#flashcard-face').textContent=flashcardFlipped?'DEFINITION':'STRUCTURE';
-  $('#flashcard-text').textContent=region?(flashcardFlipped?region.description:region.name):'No structures in this group.';
+  $('#flashcard-face').textContent=flashcardFlipped?'MAIN FUNCTIONS':'STRUCTURE';
+  $('#flashcard-text').innerHTML=region?(flashcardFlipped?functionBullets(region):escapeHTML(region.name)):'No structures in this group.';
   $('#flashcard-count').textContent=region?`Card ${flashcardIndex+1} of ${flashcardDeck.length}`:'Card 0 of 0';
-  $('#flashcard-flip').textContent=flashcardFlipped?'Show name':'Show definition';
+  $('#flashcard-flip').textContent=flashcardFlipped?'Show name':'Show functions';
   $('#flashcard-previous').disabled=flashcardDeck.length<2;
   $('#flashcard-next').disabled=flashcardDeck.length<2;
 }
