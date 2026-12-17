@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>SPL-PNL Brain Atlas</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="theme.css">
+  <script>
+    try {
+      const theme = localStorage.getItem('neuroatlas-theme');
+      if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./"><span class="brand-icon">✳</span> neuroatlas<span class="brand-dot">.</span></a>
+    <div class="workspace-label">SPL-PNL · 2017</div>
+    <nav>
+      <button class="nav-item active" data-page="explore"><span data-icon="brain"></span> Brain explorer <span class="nav-arrow">↗</span></button>
+      <button class="nav-item" data-page="library"><span data-icon="book"></span> Region library <span class="nav-count">328</span></button>
+      <button class="nav-item" data-page="quiz"><span data-icon="quiz"></span> Practice & quizzes</button>
+      <button class="nav-item" data-page="progress"><span data-icon="chart"></span> My progress</button>
+    </nav>
+    <div class="sidebar-note"><span class="note-kicker">QUICK PRACTICE</span><h3>Six questions</h3><p>Review anatomy and function<br>across the supplied atlas.</p><button id="daily">Start a quiz <span>→</span></button></div>
+    <div class="sidebar-bottom"><span class="avatar">SPL</span><div><strong>Single-subject atlas</strong><small>328 supplied models</small></div><span class="status-dot"></span></div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumb">Atlas <span>/</span> <strong id="breadcrumb">Brain explorer</strong></div><div class="topbar-right"><span class="local-status"><i></i> Saved locally</span><button class="icon-btn theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false"></button><button class="icon-btn" id="help" aria-label="Atlas data and controls" data-icon="help"></button></div></header>
+    <div class="page-shell">
+      <section class="page-heading"><div><div class="eyebrow">SPL-PNL BRAIN ATLAS · 2017</div><h1 id="page-title">Brain atlas</h1><p id="page-subtitle">328 labeled structures · cortical, subcortical, and head-and-neck anatomy.</p></div><button class="primary-btn" id="start-quiz"><span data-icon="quiz"></span> Start quiz <span>→</span></button></section>
+      <div id="explore-page" class="page active">
+        <div class="explorer-layout">
+          <section class="viewer-card">
+            <div class="viewer-header"><div class="segmented"><button class="selected" id="view-3d">Atlas colors</button><button id="view-focus">Highlight region</button></div><span class="quality"><span></span> ORIGINAL SPL-PNL GEOMETRY</span></div>
+            <div class="anatomy-layer-row"><label>Explore<select id="anatomy-layer"><option value="deep">Deep anatomy · cortex hidden</option><option value="context">Deep anatomy + transparent cortex</option><option value="cortex">Cortical atlas</option></select></label><label id="opacity-control" hidden>Cortex opacity<input id="cortex-opacity" type="range" min="0" max="0.4" step="0.01" value="0.12" aria-label="Cortex opacity"></label></div>
+            <div class="atlas-controls">
+              <label>Side<select id="hemisphere-select"><option value="left">Left + midline</option><option value="right">Right + midline</option><option value="both" selected>Both + midline</option></select></label>
+              <label>View<select id="camera-select"><option value="lateral">Lateral</option><option value="medial">Medial</option><option value="superior">Superior</option><option value="inferior">Inferior</option><option value="anterior">Anterior</option><option value="posterior">Posterior</option></select></label>
+              <button id="isolate-region" title="Show only the selected parcel" aria-pressed="false">Isolate</button>
+            </div>
+            <div id="deep-controls" class="deep-controls"><span>SHOW</span><label><input type="checkbox" data-structure-group="deep" checked> Deep structures</label><label><input type="checkbox" data-structure-group="brainstem" checked> Brainstem</label><label><input type="checkbox" data-structure-group="cerebellum"> Cerebellum</label><label><input type="checkbox" data-structure-group="ventricles"> Ventricles</label><label><input type="checkbox" data-structure-group="white-matter"> Callosum</label></div>
+            <div id="brain-stage"><div id="canvas-host"></div><div class="stage-title"><strong>The human brain</strong><span id="view-name">Left lateral view</span></div><div class="orientation top">SUPERIOR</div><div class="orientation left">ANTERIOR</div><div class="orientation right">POSTERIOR</div><div class="orientation bottom">INFERIOR</div><div id="model-loading">Preparing your atlas<span>Loading anatomical surface…</span></div><button id="brain-label" class="brain-label"><span></span><b>Frontal lobe</b><span>↗</span></button><div class="view-controls"><button id="zoom-in" aria-label="Zoom in" data-icon="plus"></button><button id="zoom-out" aria-label="Zoom out" data-icon="minus"></button><div></div><button id="reset-view" aria-label="Reset view" data-icon="reset"></button><button id="fullscreen" aria-label="Expand brain viewer" data-icon="expand"></button></div><div class="axis"><span class="axis-y">S</span><span class="axis-x">A</span><span class="axis-z">L</span><i></i></div></div>
+            <div class="viewer-footer"><span>Drag to rotate <i>·</i> Right-drag to pan <i>·</i> Scroll to zoom <i>·</i> Select a model</span><button id="labels-toggle" class="label-toggle active"><span class="toggle"></span> Label</button></div>
+          </section>
+          <aside class="detail-card">
+            <div class="detail-top"><span class="eyebrow">SELECTED STRUCTURE</span><button id="bookmark" class="icon-btn" aria-label="Save structure" data-icon="bookmark"></button></div>
+            <div class="region-category"><span id="detail-dot"></span><span id="detail-category">CEREBRAL CORTEX</span></div>
+            <h2 id="detail-name">Caudate nucleus</h2><p id="detail-tagline" class="detail-tagline"></p>
+            <div id="detail-description" class="detail-description"></div>
+            <div class="section-label">ASSOCIATED FUNCTIONS</div><div id="detail-functions" class="function-tags"></div>
+            <div class="connection-card"><div><strong>Example</strong><p id="detail-example"></p></div></div>
+            <button id="quiz-region" class="outline-btn">Quiz this structure <span>→</span></button>
+            <div class="detail-pagination"><span><b id="region-number">01</b> / <span id="total-regions">328</span> structures</span><div><button id="prev-region" aria-label="Previous region">←</button><button id="next-region" aria-label="Next region">→</button></div></div>
+          </aside>
+        </div>
+        <section class="region-section"><div class="section-heading"><div><h2>Structure index <span>328 models</span></h2><p>Filter by group or search names and associated functions.</p></div><button class="text-btn" id="open-library">Open library <span>→</span></button></div><div class="region-kind-tabs"><button data-region-kind="all">All · 328</button><button data-region-kind="cortex">Cortex · 70</button><button class="selected" data-region-kind="internal">Internal anatomy · 182</button><button data-region-kind="external">Head & neck · 76</button></div><div class="atlas-search-row"><div class="search-box"><span data-icon="search"></span><input id="atlas-search" aria-label="Find an anatomical structure" placeholder="Search names, anatomy, or functions"></div><select id="atlas-lobe" aria-label="Filter by anatomical group"><option value="">All anatomical groups</option></select><span id="atlas-results">182 structures</span></div><div id="region-grid" class="region-grid"></div></section>
+        <div class="bottom-note"><span data-icon="info"></span> Source: brain-2017-01 · Original VTK geometry and atlas colors · 2,934,960 triangles <button id="source-info">Data & sources ↗</button></div>
+      </div>
+      <section id="library-page" class="page"><div class="library-toolbar"><div class="search-box"><span data-icon="search"></span><input id="region-search" placeholder="Search regions, functions, or definitions…" aria-label="Search regions"></div><button id="saved-filter" class="outline-btn">Saved regions</button></div><div id="library-grid"></div></section>
+      <section id="quiz-page" class="page"><div id="quiz-content"></div></section>
+      <section id="progress-page" class="page"><div id="progress-content"></div></section>
+      <footer><a class="footer-brand" href="./">SPL-PNL</a><span>Brain Atlas · 2017</span><span>328 anatomical models</span></footer>
+    </div>
+  </main>
+  <dialog id="info-dialog">
+    <button id="close-dialog" class="icon-btn" aria-label="Close">✕</button><span class="eyebrow">OPEN ANATOMICAL DATA</span>
+    <h2>Your supplied SPL-PNL models.</h2>
+    <p>The active atlas comes entirely from <code>brain-2017-01</code>. Its registry defines <strong>328 distinct VTK models</strong>, with 1,552,777 vertices and 2,934,960 triangles. Three duplicate registry references are consolidated. The registry chooses the appropriate version where the folder contains alternate mesh files.</p>
+    <p>The browser packs preserve supplied coordinates and normals; colors come from the atlas registry. Polygons and strips are triangulated for rendering; there is <strong>no smoothing, decimation, resampling, or synthesized geometry</strong>. A rigid axis change is used for display. Each region guide links to its original VTK file.</p>
+    <p>Models include 70 cerebral cortical regions; 26 thalamic models; hypothalamic subdivisions; separate internal/external pallidal segments; red nucleus and substantia nigra; cerebellar lobules and deep nuclei; visual and limbic pathways; ventricular spaces; sulcal landmarks; and 76 head, neck, and eye structures.</p>
+    <p>Use <strong>Deep anatomy</strong>, <strong>transparent cortex</strong>, or <strong>Cortical atlas</strong>. Select a card to reveal its group, then use Highlight or Isolate for small or buried structures. All geometry remains in the supplied anatomical space; this atlas has no inflated-surface view.</p>
+    <p>Descriptions are educational summaries associated with the supplied labels. Anatomical subdivisions do not necessarily imply unique functions; named nuclei, spatial subdivisions, fiber tracts, fluid spaces, and muscles are distinguished in their guides. The atlas is derived from a single subject.</p>
+    <p><a href="brain-2017-01/README.md" target="_blank" rel="noopener">Supplied atlas README and acknowledgements ↗</a><br><a href="brain-2017-01/LICENSE.md" target="_blank" rel="noopener">Supplied atlas license ↗</a><br><a href="http://www.spl.harvard.edu/publications/item/view/1265" target="_blank" rel="noopener">SPL-PNL atlas reference ↗</a></p>
+    <p>Quiz history and saved regions remain on this device.</p>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

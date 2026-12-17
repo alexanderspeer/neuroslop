@@ -1,0 +1,717 @@
+{
+  "source": "fsaverage/mri/aseg.mgz",
+  "sourceSHA256": "b55ef817e5e5bd1a3d76d4a2305283eef16fbff199ead3d840dd4b0fa8205e48",
+  "coordinateSystem": "FreeSurfer surface RAS (vox2ras_tkr)",
+  "voxelSizeMm": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "voxToSurfaceRAS": [
+    [
+      -1.0,
+      0.0,
+      0.0,
+      128.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      -128.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0,
+      128.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "smoothing": "Gaussian sigma 0.5 voxels; marching cubes at 0.5; five Taubin pairs (0.5, -0.53)",
+  "file": "subcortex-meshes.json.gz",
+  "sha256": "d08c4ba42b778119a0bf71ae9b06a0bc1f6ec44caf35c40a3b3cec2a515e6f16",
+  "structures": [
+    {
+      "id": "left-thalamus",
+      "key": "thalamus",
+      "hemisphere": "left",
+      "asegLabels": [
+        10
+      ],
+      "center": [
+        -11.7525,
+        -19.8758,
+        5.1657
+      ],
+      "vertices": 3692,
+      "triangles": 7380,
+      "volumeMm3": 8610.0,
+      "bounds": [
+        [
+          -26.238,
+          -37.263,
+          -6.434
+        ],
+        [
+          0.283,
+          -0.869,
+          17.131
+        ]
+      ]
+    },
+    {
+      "id": "right-thalamus",
+      "key": "thalamus",
+      "hemisphere": "right",
+      "asegLabels": [
+        49
+      ],
+      "center": [
+        12.4935,
+        -19.226,
+        5.6639
+      ],
+      "vertices": 3650,
+      "triangles": 7296,
+      "volumeMm3": 8589.0,
+      "bounds": [
+        [
+          0.664,
+          -36.542,
+          -6.195
+        ],
+        [
+          26.431,
+          -1.448,
+          17.371
+        ]
+      ]
+    },
+    {
+      "id": "left-caudate",
+      "key": "caudate",
+      "hemisphere": "left",
+      "asegLabels": [
+        11
+      ],
+      "center": [
+        -15.0342,
+        9.4376,
+        6.9134
+      ],
+      "vertices": 3057,
+      "triangles": 6094,
+      "volumeMm3": 3627.0,
+      "bounds": [
+        [
+          -22.211,
+          -22.183,
+          -9.383
+        ],
+        [
+          -6.497,
+          25.199,
+          24.196
+        ]
+      ]
+    },
+    {
+      "id": "right-caudate",
+      "key": "caudate",
+      "hemisphere": "right",
+      "asegLabels": [
+        50
+      ],
+      "center": [
+        16.1594,
+        9.4585,
+        8.2391
+      ],
+      "vertices": 3145,
+      "triangles": 6254,
+      "volumeMm3": 3852.0,
+      "bounds": [
+        [
+          5.765,
+          -23.053,
+          -8.54
+        ],
+        [
+          22.547,
+          25.266,
+          26.334
+        ]
+      ]
+    },
+    {
+      "id": "left-putamen",
+      "key": "putamen",
+      "hemisphere": "left",
+      "asegLabels": [
+        12
+      ],
+      "center": [
+        -26.3662,
+        -0.1569,
+        -2.0915
+      ],
+      "vertices": 3984,
+      "triangles": 7964,
+      "volumeMm3": 7242.0,
+      "bounds": [
+        [
+          -36.545,
+          -22.408,
+          -15.54
+        ],
+        [
+          -10.831,
+          18.558,
+          13.128
+        ]
+      ]
+    },
+    {
+      "id": "right-putamen",
+      "key": "putamen",
+      "hemisphere": "right",
+      "asegLabels": [
+        51
+      ],
+      "center": [
+        26.9446,
+        0.5477,
+        -2.2491
+      ],
+      "vertices": 3816,
+      "triangles": 7628,
+      "volumeMm3": 6872.0,
+      "bounds": [
+        [
+          11.684,
+          -21.312,
+          -15.514
+        ],
+        [
+          36.549,
+          18.539,
+          13.392
+        ]
+      ]
+    },
+    {
+      "id": "left-pallidum",
+      "key": "pallidum",
+      "hemisphere": "left",
+      "asegLabels": [
+        13
+      ],
+      "center": [
+        -20.9167,
+        -5.1887,
+        -2.4108
+      ],
+      "vertices": 1390,
+      "triangles": 2776,
+      "volumeMm3": 1765.0,
+      "bounds": [
+        [
+          -28.547,
+          -18.435,
+          -8.538
+        ],
+        [
+          -11.478,
+          5.553,
+          6.261
+        ]
+      ]
+    },
+    {
+      "id": "right-pallidum",
+      "key": "pallidum",
+      "hemisphere": "right",
+      "asegLabels": [
+        52
+      ],
+      "center": [
+        22.1053,
+        -4.939,
+        -1.954
+      ],
+      "vertices": 1398,
+      "triangles": 2792,
+      "volumeMm3": 1804.0,
+      "bounds": [
+        [
+          13.453,
+          -18.175,
+          -8.199
+        ],
+        [
+          29.543,
+          7.156,
+          6.193
+        ]
+      ]
+    },
+    {
+      "id": "left-hippocampus",
+      "key": "hippocampus",
+      "hemisphere": "left",
+      "asegLabels": [
+        17
+      ],
+      "center": [
+        -26.0885,
+        -24.4296,
+        -15.1489
+      ],
+      "vertices": 3728,
+      "triangles": 7448,
+      "volumeMm3": 5165.0,
+      "bounds": [
+        [
+          -37.552,
+          -43.516,
+          -32.161
+        ],
+        [
+          -11.665,
+          -7.457,
+          5.062
+        ]
+      ]
+    },
+    {
+      "id": "right-hippocampus",
+      "key": "hippocampus",
+      "hemisphere": "right",
+      "asegLabels": [
+        53
+      ],
+      "center": [
+        27.7436,
+        -23.3794,
+        -14.995
+      ],
+      "vertices": 3744,
+      "triangles": 7480,
+      "volumeMm3": 5387.0,
+      "bounds": [
+        [
+          13.496,
+          -43.319,
+          -31.332
+        ],
+        [
+          39.542,
+          -7.528,
+          5.569
+        ]
+      ]
+    },
+    {
+      "id": "left-amygdala",
+      "key": "amygdala",
+      "hemisphere": "left",
+      "asegLabels": [
+        18
+      ],
+      "center": [
+        -23.9093,
+        -7.3395,
+        -20.6358
+      ],
+      "vertices": 1430,
+      "triangles": 2856,
+      "volumeMm3": 1941.0,
+      "bounds": [
+        [
+          -33.251,
+          -15.558,
+          -31.563
+        ],
+        [
+          -14.442,
+          -1.455,
+          -10.441
+        ]
+      ]
+    },
+    {
+      "id": "right-amygdala",
+      "key": "amygdala",
+      "hemisphere": "right",
+      "asegLabels": [
+        54
+      ],
+      "center": [
+        24.9425,
+        -6.0108,
+        -20.7379
+      ],
+      "vertices": 1568,
+      "triangles": 3132,
+      "volumeMm3": 2228.0,
+      "bounds": [
+        [
+          13.455,
+          -15.187,
+          -32.128
+        ],
+        [
+          35.245,
+          0.532,
+          -9.593
+        ]
+      ]
+    },
+    {
+      "id": "left-accumbens",
+      "key": "accumbens",
+      "hemisphere": "left",
+      "asegLabels": [
+        26
+      ],
+      "center": [
+        -9.6298,
+        10.9602,
+        -8.7866
+      ],
+      "vertices": 858,
+      "triangles": 1712,
+      "volumeMm3": 778.0,
+      "bounds": [
+        [
+          -16.244,
+          2.517,
+          -15.168
+        ],
+        [
+          -4.454,
+          19.421,
+          -1.79
+        ]
+      ]
+    },
+    {
+      "id": "right-accumbens",
+      "key": "accumbens",
+      "hemisphere": "right",
+      "asegLabels": [
+        58
+      ],
+      "center": [
+        9.9868,
+        10.424,
+        -8.7054
+      ],
+      "vertices": 844,
+      "triangles": 1680,
+      "volumeMm3": 757.0,
+      "bounds": [
+        [
+          4.696,
+          0.668,
+          -15.345
+        ],
+        [
+          16.174,
+          20.179,
+          -2.693
+        ]
+      ]
+    },
+    {
+      "id": "left-ventral-diencephalon",
+      "key": "ventral-diencephalon",
+      "hemisphere": "left",
+      "asegLabels": [
+        28
+      ],
+      "center": [
+        -11.4566,
+        -16.8469,
+        -10.3269
+      ],
+      "vertices": 3364,
+      "triangles": 6728,
+      "volumeMm3": 5142.0,
+      "bounds": [
+        [
+          -30.268,
+          -32.243,
+          -22.17
+        ],
+        [
+          1.293,
+          0.526,
+          -0.752
+        ]
+      ]
+    },
+    {
+      "id": "right-ventral-diencephalon",
+      "key": "ventral-diencephalon",
+      "hemisphere": "right",
+      "asegLabels": [
+        60
+      ],
+      "center": [
+        12.4342,
+        -16.4125,
+        -10.0567
+      ],
+      "vertices": 3389,
+      "triangles": 6778,
+      "volumeMm3": 5076.0,
+      "bounds": [
+        [
+          0.458,
+          -31.539,
+          -21.543
+        ],
+        [
+          32.21,
+          2.197,
+          0.177
+        ]
+      ]
+    },
+    {
+      "id": "left-cerebellar-cortex",
+      "key": "cerebellar-cortex",
+      "hemisphere": "left",
+      "asegLabels": [
+        8
+      ],
+      "center": [
+        -22.2658,
+        -64.3663,
+        -37.6748
+      ],
+      "vertices": 21289,
+      "triangles": 42554,
+      "volumeMm3": 64385.0,
+      "bounds": [
+        [
+          -53.264,
+          -92.547,
+          -63.531
+        ],
+        [
+          1.545,
+          -32.655,
+          -1.582
+        ]
+      ]
+    },
+    {
+      "id": "right-cerebellar-cortex",
+      "key": "cerebellar-cortex",
+      "hemisphere": "right",
+      "asegLabels": [
+        47
+      ],
+      "center": [
+        23.6529,
+        -64.4168,
+        -37.1952
+      ],
+      "vertices": 21923,
+      "triangles": 43774,
+      "volumeMm3": 64662.0,
+      "bounds": [
+        [
+          -0.386,
+          -93.526,
+          -64.54
+        ],
+        [
+          54.288,
+          -31.739,
+          -1.768
+        ]
+      ]
+    },
+    {
+      "id": "left-lateral-ventricle",
+      "key": "lateral-ventricle",
+      "hemisphere": "left",
+      "asegLabels": [
+        4
+      ],
+      "center": [
+        -14.4557,
+        -13.6935,
+        13.7137
+      ],
+      "vertices": 10438,
+      "triangles": 20856,
+      "volumeMm3": 21472.0,
+      "bounds": [
+        [
+          -37.544,
+          -65.2,
+          -9.349
+        ],
+        [
+          0.548,
+          32.125,
+          30.554
+        ]
+      ]
+    },
+    {
+      "id": "right-lateral-ventricle",
+      "key": "lateral-ventricle",
+      "hemisphere": "right",
+      "asegLabels": [
+        43
+      ],
+      "center": [
+        15.1816,
+        -13.2417,
+        14.2578
+      ],
+      "vertices": 9747,
+      "triangles": 19478,
+      "volumeMm3": 19705.0,
+      "bounds": [
+        [
+          0.454,
+          -59.239,
+          -8.179
+        ],
+        [
+          37.552,
+          31.228,
+          30.546
+        ]
+      ]
+    },
+    {
+      "id": "midline-brainstem",
+      "key": "brainstem",
+      "hemisphere": "midline",
+      "asegLabels": [
+        16
+      ],
+      "center": [
+        0.8274,
+        -31.9463,
+        -31.0038
+      ],
+      "vertices": 9212,
+      "triangles": 18420,
+      "volumeMm3": 26629.0,
+      "bounds": [
+        [
+          -17.192,
+          -50.161,
+          -70.407
+        ],
+        [
+          18.557,
+          -13.748,
+          0.493
+        ]
+      ]
+    },
+    {
+      "id": "midline-third-ventricle",
+      "key": "third-ventricle",
+      "hemisphere": "midline",
+      "asegLabels": [
+        14
+      ],
+      "center": [
+        0.5832,
+        -11.117,
+        -3.9433
+      ],
+      "vertices": 1624,
+      "triangles": 3244,
+      "volumeMm3": 1941.0,
+      "bounds": [
+        [
+          -4.288,
+          -28.536,
+          -17.401
+        ],
+        [
+          5.222,
+          2.283,
+          7.177
+        ]
+      ]
+    },
+    {
+      "id": "midline-fourth-ventricle",
+      "key": "fourth-ventricle",
+      "hemisphere": "midline",
+      "asegLabels": [
+        15
+      ],
+      "center": [
+        0.5414,
+        -46.5624,
+        -33.2181
+      ],
+      "vertices": 1906,
+      "triangles": 3804,
+      "volumeMm3": 2237.0,
+      "bounds": [
+        [
+          -11.142,
+          -56.27,
+          -53.187
+        ],
+        [
+          9.206,
+          -35.686,
+          -12.638
+        ]
+      ]
+    },
+    {
+      "id": "midline-corpus-callosum",
+      "key": "corpus-callosum",
+      "hemisphere": "midline",
+      "asegLabels": [
+        251,
+        252,
+        253,
+        254,
+        255
+      ],
+      "center": [
+        0.6694,
+        -5.7706,
+        16.3409
+      ],
+      "vertices": 3736,
+      "triangles": 7460,
+      "volumeMm3": 3963.0,
+      "bounds": [
+        [
+          -2.546,
+          -45.299,
+          -4.181
+        ],
+        [
+          3.551,
+          33.32,
+          30.198
+        ]
+      ]
+    }
+  ]
+}

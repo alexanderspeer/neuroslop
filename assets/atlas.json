@@ -1,0 +1,1110 @@
+{
+  "atlas": "Desikan\u2013Killiany",
+  "template": "fsaverage (native 164k)",
+  "hemispheres": {
+    "left": {
+      "vertices": 163842,
+      "triangles": 327680,
+      "regions": [
+        {
+          "label": 1,
+          "key": "bankssts",
+          "color": "#196428",
+          "vertices": 2137,
+          "center": [
+            -54.09,
+            -44.883,
+            4.466
+          ],
+          "inflatedCenter": [
+            -37.76,
+            -37.675,
+            -16.586
+          ]
+        },
+        {
+          "label": 2,
+          "key": "caudalanteriorcingulate",
+          "color": "#7d64a0",
+          "vertices": 1439,
+          "center": [
+            -4.198,
+            18.992,
+            27.645
+          ],
+          "inflatedCenter": [
+            35.22,
+            50.115,
+            14.41
+          ]
+        },
+        {
+          "label": 3,
+          "key": "caudalmiddlefrontal",
+          "color": "#641900",
+          "vertices": 3736,
+          "center": [
+            -35.495,
+            10.477,
+            44.096
+          ],
+          "inflatedCenter": [
+            -10.595,
+            44.34,
+            36.775
+          ]
+        },
+        {
+          "label": 4,
+          "key": "cuneus",
+          "color": "#dc1464",
+          "vertices": 1630,
+          "center": [
+            -7.349,
+            -79.064,
+            18.586
+          ],
+          "inflatedCenter": [
+            25.861,
+            -88.758,
+            0.721
+          ]
+        },
+        {
+          "label": 5,
+          "key": "entorhinal",
+          "color": "#dc140a",
+          "vertices": 1102,
+          "center": [
+            -23.238,
+            -7.629,
+            -32.15
+          ],
+          "inflatedCenter": [
+            -2.817,
+            11.812,
+            -65.565
+          ]
+        },
+        {
+          "label": 6,
+          "key": "fusiform",
+          "color": "#b4dc8c",
+          "vertices": 4714,
+          "center": [
+            -35.116,
+            -43.57,
+            -21.662
+          ],
+          "inflatedCenter": [
+            -8.674,
+            -36.079,
+            -54.39
+          ]
+        },
+        {
+          "label": 7,
+          "key": "inferiorparietal",
+          "color": "#dc3cdc",
+          "vertices": 7871,
+          "center": [
+            -40.922,
+            -67.242,
+            28.189
+          ],
+          "inflatedCenter": [
+            -17.387,
+            -68.322,
+            14.282
+          ]
+        },
+        {
+          "label": 8,
+          "key": "inferiortemporal",
+          "color": "#b42878",
+          "vertices": 4415,
+          "center": [
+            -49.808,
+            -35.4,
+            -24.41
+          ],
+          "inflatedCenter": [
+            -27.486,
+            -23.771,
+            -55.396
+          ]
+        },
+        {
+          "label": 9,
+          "key": "isthmuscingulate",
+          "color": "#8c148c",
+          "vertices": 2531,
+          "center": [
+            -6.399,
+            -45.836,
+            16.928
+          ],
+          "inflatedCenter": [
+            30.041,
+            -38.2,
+            1.224
+          ]
+        },
+        {
+          "label": 10,
+          "key": "lateraloccipital",
+          "color": "#141e8c",
+          "vertices": 6379,
+          "center": [
+            -30.514,
+            -87.809,
+            -1.384
+          ],
+          "inflatedCenter": [
+            -2.867,
+            -94.311,
+            -23.165
+          ]
+        },
+        {
+          "label": 11,
+          "key": "lateralorbitofrontal",
+          "color": "#234b32",
+          "vertices": 4188,
+          "center": [
+            -24.763,
+            28.106,
+            -16.583
+          ],
+          "inflatedCenter": [
+            4.117,
+            66.513,
+            -45.219
+          ]
+        },
+        {
+          "label": 12,
+          "key": "lingual",
+          "color": "#e18c8c",
+          "vertices": 4205,
+          "center": [
+            -15.235,
+            -66.479,
+            -5.117
+          ],
+          "inflatedCenter": [
+            16.74,
+            -65.779,
+            -31.471
+          ]
+        },
+        {
+          "label": 13,
+          "key": "medialorbitofrontal",
+          "color": "#c8234b",
+          "vertices": 2653,
+          "center": [
+            -5.827,
+            34.631,
+            -16.404
+          ],
+          "inflatedCenter": [
+            28.572,
+            72.57,
+            -41.099
+          ]
+        },
+        {
+          "label": 14,
+          "key": "middletemporal",
+          "color": "#a06432",
+          "vertices": 4452,
+          "center": [
+            -57.863,
+            -30.982,
+            -12.677
+          ],
+          "inflatedCenter": [
+            -36.73,
+            -18.909,
+            -41.837
+          ]
+        },
+        {
+          "label": 15,
+          "key": "parahippocampal",
+          "color": "#14dc3c",
+          "vertices": 1838,
+          "center": [
+            -23.794,
+            -31.825,
+            -18.689
+          ],
+          "inflatedCenter": [
+            3.176,
+            -21.803,
+            -49.151
+          ]
+        },
+        {
+          "label": 16,
+          "key": "paracentral",
+          "color": "#3cdc3c",
+          "vertices": 3294,
+          "center": [
+            -8.021,
+            -29.167,
+            55.649
+          ],
+          "inflatedCenter": [
+            28.325,
+            -11.23,
+            57.483
+          ]
+        },
+        {
+          "label": 17,
+          "key": "parsopercularis",
+          "color": "#dcb48c",
+          "vertices": 3119,
+          "center": [
+            -45.518,
+            14.668,
+            12.597
+          ],
+          "inflatedCenter": [
+            -23.514,
+            48.052,
+            -5.74
+          ]
+        },
+        {
+          "label": 18,
+          "key": "parsorbitalis",
+          "color": "#146432",
+          "vertices": 956,
+          "center": [
+            -42.692,
+            39.141,
+            -13.083
+          ],
+          "inflatedCenter": [
+            -8.899,
+            81.708,
+            -35.063
+          ]
+        },
+        {
+          "label": 19,
+          "key": "parstriangularis",
+          "color": "#dc3c14",
+          "vertices": 2046,
+          "center": [
+            -43.572,
+            30.193,
+            1.733
+          ],
+          "inflatedCenter": [
+            -17.249,
+            68.737,
+            -20.599
+          ]
+        },
+        {
+          "label": 20,
+          "key": "pericalcarine",
+          "color": "#78643c",
+          "vertices": 1912,
+          "center": [
+            -12.659,
+            -80.356,
+            5.44
+          ],
+          "inflatedCenter": [
+            24.504,
+            -84.777,
+            -15.773
+          ]
+        },
+        {
+          "label": 21,
+          "key": "postcentral",
+          "color": "#dc1414",
+          "vertices": 9519,
+          "center": [
+            -42.971,
+            -23.806,
+            44.009
+          ],
+          "inflatedCenter": [
+            -18.789,
+            -7.641,
+            37.982
+          ]
+        },
+        {
+          "label": 22,
+          "key": "posteriorcingulate",
+          "color": "#dcb4dc",
+          "vertices": 3266,
+          "center": [
+            -5.249,
+            -17.391,
+            37.098
+          ],
+          "inflatedCenter": [
+            33.196,
+            1.039,
+            27.428
+          ]
+        },
+        {
+          "label": 23,
+          "key": "precentral",
+          "color": "#3c14dc",
+          "vertices": 10740,
+          "center": [
+            -38.841,
+            -10.44,
+            42.841
+          ],
+          "inflatedCenter": [
+            -13.336,
+            13.273,
+            38.367
+          ]
+        },
+        {
+          "label": 24,
+          "key": "precuneus",
+          "color": "#a08cb4",
+          "vertices": 7308,
+          "center": [
+            -9.871,
+            -57.878,
+            36.645
+          ],
+          "inflatedCenter": [
+            27.393,
+            -54.991,
+            28.647
+          ]
+        },
+        {
+          "label": 25,
+          "key": "rostralanteriorcingulate",
+          "color": "#50148c",
+          "vertices": 1350,
+          "center": [
+            -3.968,
+            35.514,
+            1.298
+          ],
+          "inflatedCenter": [
+            35.198,
+            72.387,
+            -20.272
+          ]
+        },
+        {
+          "label": 26,
+          "key": "rostralmiddlefrontal",
+          "color": "#4b327d",
+          "vertices": 7243,
+          "center": [
+            -32.77,
+            42.769,
+            17.421
+          ],
+          "inflatedCenter": [
+            -3.706,
+            86.487,
+            0.476
+          ]
+        },
+        {
+          "label": 27,
+          "key": "superiorfrontal",
+          "color": "#14dca0",
+          "vertices": 12179,
+          "center": [
+            -11.613,
+            23.619,
+            43.428
+          ],
+          "inflatedCenter": [
+            23.441,
+            58.548,
+            35.776
+          ]
+        },
+        {
+          "label": 28,
+          "key": "superiorparietal",
+          "color": "#14b48c",
+          "vertices": 10456,
+          "center": [
+            -23.416,
+            -61.702,
+            47.495
+          ],
+          "inflatedCenter": [
+            7.846,
+            -61.218,
+            43.279
+          ]
+        },
+        {
+          "label": 29,
+          "key": "superiortemporal",
+          "color": "#8cdcdc",
+          "vertices": 7271,
+          "center": [
+            -53.129,
+            -16.772,
+            -3.541
+          ],
+          "inflatedCenter": [
+            -31.608,
+            0.893,
+            -29.457
+          ]
+        },
+        {
+          "label": 30,
+          "key": "supramarginal",
+          "color": "#50a014",
+          "vertices": 8600,
+          "center": [
+            -51.572,
+            -38.934,
+            31.403
+          ],
+          "inflatedCenter": [
+            -32.494,
+            -27.611,
+            19.917
+          ]
+        },
+        {
+          "label": 31,
+          "key": "frontalpole",
+          "color": "#640064",
+          "vertices": 272,
+          "center": [
+            -7.252,
+            65.005,
+            -9.598
+          ],
+          "inflatedCenter": [
+            20.099,
+            103.786,
+            -30.732
+          ]
+        },
+        {
+          "label": 32,
+          "key": "temporalpole",
+          "color": "#4614aa",
+          "vertices": 839,
+          "center": [
+            -30.967,
+            11.144,
+            -35.295
+          ],
+          "inflatedCenter": [
+            -10.557,
+            29.494,
+            -65.907
+          ]
+        },
+        {
+          "label": 33,
+          "key": "transversetemporal",
+          "color": "#9696c8",
+          "vertices": 1064,
+          "center": [
+            -44.106,
+            -23.367,
+            7.671
+          ],
+          "inflatedCenter": [
+            -25.945,
+            -1.516,
+            -16.517
+          ]
+        },
+        {
+          "label": 34,
+          "key": "insula",
+          "color": "#ffc020",
+          "vertices": 5229,
+          "center": [
+            -36.78,
+            -3.794,
+            1.814
+          ],
+          "inflatedCenter": [
+            -14.325,
+            27.735,
+            -25.836
+          ]
+        }
+      ],
+      "file": "atlas-left.bin.gz",
+      "sha256": "97bb31f8c2113200c984789d09c0e0893ebb849a8a1fc6f9720561bef6fb3f88"
+    },
+    "right": {
+      "vertices": 163842,
+      "triangles": 327680,
+      "regions": [
+        {
+          "label": 1,
+          "key": "bankssts",
+          "color": "#196428",
+          "vertices": 2196,
+          "center": [
+            53.124,
+            -40.858,
+            5.566
+          ],
+          "inflatedCenter": [
+            36.68,
+            -32.423,
+            -15.093
+          ]
+        },
+        {
+          "label": 2,
+          "key": "caudalanteriorcingulate",
+          "color": "#7d64a0",
+          "vertices": 1608,
+          "center": [
+            4.654,
+            19.578,
+            27.505
+          ],
+          "inflatedCenter": [
+            -34.537,
+            52.666,
+            13.445
+          ]
+        },
+        {
+          "label": 3,
+          "key": "caudalmiddlefrontal",
+          "color": "#641900",
+          "vertices": 3494,
+          "center": [
+            35.748,
+            12.211,
+            44.296
+          ],
+          "inflatedCenter": [
+            10.135,
+            45.857,
+            36.322
+          ]
+        },
+        {
+          "label": 4,
+          "key": "cuneus",
+          "color": "#dc1464",
+          "vertices": 1638,
+          "center": [
+            7.333,
+            -79.832,
+            19.679
+          ],
+          "inflatedCenter": [
+            -24.627,
+            -89.373,
+            1.342
+          ]
+        },
+        {
+          "label": 5,
+          "key": "entorhinal",
+          "color": "#dc140a",
+          "vertices": 902,
+          "center": [
+            23.498,
+            -6.528,
+            -32.477
+          ],
+          "inflatedCenter": [
+            3.841,
+            12.456,
+            -65.616
+          ]
+        },
+        {
+          "label": 6,
+          "key": "fusiform",
+          "color": "#b4dc8c",
+          "vertices": 4661,
+          "center": [
+            35.391,
+            -43.321,
+            -21.111
+          ],
+          "inflatedCenter": [
+            8.916,
+            -35.245,
+            -54.285
+          ]
+        },
+        {
+          "label": 7,
+          "key": "inferiorparietal",
+          "color": "#dc3cdc",
+          "vertices": 9676,
+          "center": [
+            43.841,
+            -61.69,
+            28.862
+          ],
+          "inflatedCenter": [
+            20.171,
+            -60.611,
+            15.318
+          ]
+        },
+        {
+          "label": 8,
+          "key": "inferiortemporal",
+          "color": "#b42878",
+          "vertices": 4198,
+          "center": [
+            50.262,
+            -32.5,
+            -25.051
+          ],
+          "inflatedCenter": [
+            26.995,
+            -20.014,
+            -56.949
+          ]
+        },
+        {
+          "label": 9,
+          "key": "isthmuscingulate",
+          "color": "#8c148c",
+          "vertices": 2388,
+          "center": [
+            7.25,
+            -45.199,
+            16.209
+          ],
+          "inflatedCenter": [
+            -29.546,
+            -35.82,
+            0.773
+          ]
+        },
+        {
+          "label": 10,
+          "key": "lateraloccipital",
+          "color": "#141e8c",
+          "vertices": 5963,
+          "center": [
+            31.215,
+            -87.293,
+            0.303
+          ],
+          "inflatedCenter": [
+            2.057,
+            -93.317,
+            -21.412
+          ]
+        },
+        {
+          "label": 11,
+          "key": "lateralorbitofrontal",
+          "color": "#234b32",
+          "vertices": 4354,
+          "center": [
+            24.252,
+            28.046,
+            -17.743
+          ],
+          "inflatedCenter": [
+            -6.072,
+            66.741,
+            -47.001
+          ]
+        },
+        {
+          "label": 12,
+          "key": "lingual",
+          "color": "#e18c8c",
+          "vertices": 3894,
+          "center": [
+            15.593,
+            -65.965,
+            -4.42
+          ],
+          "inflatedCenter": [
+            -16.556,
+            -64.656,
+            -30.319
+          ]
+        },
+        {
+          "label": 13,
+          "key": "medialorbitofrontal",
+          "color": "#c8234b",
+          "vertices": 2801,
+          "center": [
+            6.389,
+            35.577,
+            -15.561
+          ],
+          "inflatedCenter": [
+            -28.389,
+            74.368,
+            -41.33
+          ]
+        },
+        {
+          "label": 14,
+          "key": "middletemporal",
+          "color": "#a06432",
+          "vertices": 5057,
+          "center": [
+            57.964,
+            -29.441,
+            -12.857
+          ],
+          "inflatedCenter": [
+            35.817,
+            -17.766,
+            -42.056
+          ]
+        },
+        {
+          "label": 15,
+          "key": "parahippocampal",
+          "color": "#14dc3c",
+          "vertices": 1742,
+          "center": [
+            24.852,
+            -31.827,
+            -17.402
+          ],
+          "inflatedCenter": [
+            -3.581,
+            -22.797,
+            -47.514
+          ]
+        },
+        {
+          "label": 16,
+          "key": "paracentral",
+          "color": "#3cdc3c",
+          "vertices": 3831,
+          "center": [
+            7.988,
+            -27.761,
+            55.344
+          ],
+          "inflatedCenter": [
+            -29.824,
+            -10.515,
+            56.828
+          ]
+        },
+        {
+          "label": 17,
+          "key": "parsopercularis",
+          "color": "#dcb48c",
+          "vertices": 2472,
+          "center": [
+            45.887,
+            14.518,
+            13.952
+          ],
+          "inflatedCenter": [
+            23.89,
+            47.332,
+            -4.236
+          ]
+        },
+        {
+          "label": 18,
+          "key": "parsorbitalis",
+          "color": "#146432",
+          "vertices": 946,
+          "center": [
+            43.866,
+            39.465,
+            -11.737
+          ],
+          "inflatedCenter": [
+            10.091,
+            81.833,
+            -33.835
+          ]
+        },
+        {
+          "label": 19,
+          "key": "parstriangularis",
+          "color": "#dc3c14",
+          "vertices": 2380,
+          "center": [
+            46.239,
+            29.618,
+            4.021
+          ],
+          "inflatedCenter": [
+            19.532,
+            68.073,
+            -18.056
+          ]
+        },
+        {
+          "label": 20,
+          "key": "pericalcarine",
+          "color": "#78643c",
+          "vertices": 1823,
+          "center": [
+            12.726,
+            -79.616,
+            6.34
+          ],
+          "inflatedCenter": [
+            -23.92,
+            -85.134,
+            -15.568
+          ]
+        },
+        {
+          "label": 21,
+          "key": "postcentral",
+          "color": "#dc1414",
+          "vertices": 9138,
+          "center": [
+            42.28,
+            -22.461,
+            44.22
+          ],
+          "inflatedCenter": [
+            17.115,
+            -5.735,
+            37.702
+          ]
+        },
+        {
+          "label": 22,
+          "key": "posteriorcingulate",
+          "color": "#dcb4dc",
+          "vertices": 2994,
+          "center": [
+            5.461,
+            -17.023,
+            37.607
+          ],
+          "inflatedCenter": [
+            -33.734,
+            2.282,
+            27.045
+          ]
+        },
+        {
+          "label": 23,
+          "key": "precentral",
+          "color": "#3c14dc",
+          "vertices": 10705,
+          "center": [
+            37.858,
+            -9.722,
+            44.314
+          ],
+          "inflatedCenter": [
+            10.823,
+            14.329,
+            40.496
+          ]
+        },
+        {
+          "label": 24,
+          "key": "precuneus",
+          "color": "#a08cb4",
+          "vertices": 7975,
+          "center": [
+            9.944,
+            -56.858,
+            37.638
+          ],
+          "inflatedCenter": [
+            -28.328,
+            -53.729,
+            29.859
+          ]
+        },
+        {
+          "label": 25,
+          "key": "rostralanteriorcingulate",
+          "color": "#50148c",
+          "vertices": 1051,
+          "center": [
+            5.07,
+            34.935,
+            1.742
+          ],
+          "inflatedCenter": [
+            -34.302,
+            71.645,
+            -18.935
+          ]
+        },
+        {
+          "label": 26,
+          "key": "rostralmiddlefrontal",
+          "color": "#4b327d",
+          "vertices": 7864,
+          "center": [
+            33.636,
+            42.484,
+            18.279
+          ],
+          "inflatedCenter": [
+            4.278,
+            86.156,
+            0.824
+          ]
+        },
+        {
+          "label": 27,
+          "key": "superiorfrontal",
+          "color": "#14dca0",
+          "vertices": 11878,
+          "center": [
+            12.482,
+            25.369,
+            43.093
+          ],
+          "inflatedCenter": [
+            -23.558,
+            60.864,
+            35.002
+          ]
+        },
+        {
+          "label": 28,
+          "key": "superiorparietal",
+          "color": "#14b48c",
+          "vertices": 10222,
+          "center": [
+            23.207,
+            -60.264,
+            49.381
+          ],
+          "inflatedCenter": [
+            -8.868,
+            -59.353,
+            44.804
+          ]
+        },
+        {
+          "label": 29,
+          "key": "superiortemporal",
+          "color": "#8cdcdc",
+          "vertices": 6868,
+          "center": [
+            53.974,
+            -13.138,
+            -4.958
+          ],
+          "inflatedCenter": [
+            31.513,
+            5.613,
+            -31.173
+          ]
+        },
+        {
+          "label": 30,
+          "key": "supramarginal",
+          "color": "#50a014",
+          "vertices": 8150,
+          "center": [
+            51.742,
+            -33.44,
+            31.014
+          ],
+          "inflatedCenter": [
+            32.876,
+            -19.179,
+            18.719
+          ]
+        },
+        {
+          "label": 31,
+          "key": "frontalpole",
+          "color": "#640064",
+          "vertices": 369,
+          "center": [
+            9.091,
+            64.386,
+            -11.224
+          ],
+          "inflatedCenter": [
+            -19.1,
+            103.206,
+            -32.756
+          ]
+        },
+        {
+          "label": 32,
+          "key": "temporalpole",
+          "color": "#4614aa",
+          "vertices": 817,
+          "center": [
+            31.69,
+            11.135,
+            -33.078
+          ],
+          "inflatedCenter": [
+            10.247,
+            31.943,
+            -65.027
+          ]
+        },
+        {
+          "label": 33,
+          "key": "transversetemporal",
+          "color": "#9696c8",
+          "vertices": 781,
+          "center": [
+            44.593,
+            -21.115,
+            8.42
+          ],
+          "inflatedCenter": [
+            26.278,
+            1.386,
+            -16.077
+          ]
+        },
+        {
+          "label": 34,
+          "key": "insula",
+          "color": "#ffc020",
+          "vertices": 5090,
+          "center": [
+            37.952,
+            -3.391,
+            1.926
+          ],
+          "inflatedCenter": [
+            14.875,
+            27.896,
+            -25.78
+          ]
+        }
+      ],
+      "file": "atlas-right.bin.gz",
+      "sha256": "54ee784d275f405be7fcecace0314bb41da6aefe93ca5e6ad24932c984db8832"
+    }
+  }
+}

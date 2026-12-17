@@ -1,0 +1,168 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f5f6;
+  --white: #fff;
+  --ink: #25292e;
+  --muted: #747b83;
+  --line: #dfe2e5;
+  --accent: #b75a38;
+  --orange-light: #f2e6e0;
+  --font: Arial, Helvetica, sans-serif;
+  --heading: Arial, Helvetica, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17191c;
+  --white: #202327;
+  --ink: #e3e5e7;
+  --muted: #a1a7ae;
+  --line: #363a3f;
+  --accent: #e19a76;
+  --orange-light: #392b25;
+}
+
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .sidebar,
+:root[data-theme="dark"] .topbar,
+:root[data-theme="dark"] .viewer-card,
+:root[data-theme="dark"] .detail-card,
+:root[data-theme="dark"] .region-tile,
+:root[data-theme="dark"] .library-card,
+:root[data-theme="dark"] .quiz-setup,
+:root[data-theme="dark"] .question-card,
+:root[data-theme="dark"] .results,
+:root[data-theme="dark"] .history,
+:root[data-theme="dark"] .stat-card,
+:root[data-theme="dark"] dialog {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .sidebar,
+:root[data-theme="dark"] .topbar,
+:root[data-theme="dark"] .viewer-card,
+:root[data-theme="dark"] .detail-card,
+:root[data-theme="dark"] .region-tile,
+:root[data-theme="dark"] .library-card,
+:root[data-theme="dark"] .quiz-setup,
+:root[data-theme="dark"] .question-card,
+:root[data-theme="dark"] .results,
+:root[data-theme="dark"] .history,
+:root[data-theme="dark"] .stat-card,
+:root[data-theme="dark"] dialog {
+  background: var(--white);
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .sidebar-note,
+:root[data-theme="dark"] .connection-card,
+:root[data-theme="dark"] .mode-card,
+:root[data-theme="dark"] .quiz-region-hint,
+:root[data-theme="dark"] .answer,
+:root[data-theme="dark"] .search-box,
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select {
+  background: #292d31;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .sidebar-note {
+  background: #25282c;
+}
+
+:root[data-theme="dark"] .nav-item,
+:root[data-theme="dark"] .workspace-label,
+:root[data-theme="dark"] .sidebar-bottom small,
+:root[data-theme="dark"] .breadcrumb,
+:root[data-theme="dark"] .detail-description,
+:root[data-theme="dark"] .region-tile p,
+:root[data-theme="dark"] .library-card p,
+:root[data-theme="dark"] .quiz-setup p,
+:root[data-theme="dark"] .history-row {
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] .nav-item:hover,
+:root[data-theme="dark"] .mode-card:hover,
+:root[data-theme="dark"] .answer:hover {
+  background: #30343a;
+}
+
+:root[data-theme="dark"] .nav-item.active,
+:root[data-theme="dark"] .mode-card.selected {
+  background: #392b25;
+  color: #f0b18e;
+}
+
+:root[data-theme="dark"] .region-category,
+:root[data-theme="dark"] .section-label,
+:root[data-theme="dark"] .eyebrow {
+  color: #d9a183;
+}
+
+:root[data-theme="dark"] button,
+:root[data-theme="dark"] a {
+  color: inherit;
+}
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select {
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] #brain-stage {
+  background: radial-gradient(ellipse at center, #30343a 0, #24272b 58%, #202327 100%);
+}
+
+:root[data-theme="dark"] .stage-title,
+:root[data-theme="dark"] .orientation,
+:root[data-theme="dark"] .axis {
+  color: #b9bec5;
+}
+
+:root[data-theme="dark"] .viewer-header,
+:root[data-theme="dark"] .viewer-footer,
+:root[data-theme="dark"] .detail-pagination,
+:root[data-theme="dark"] .region-section {
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .coverage-track {
+  background: #3a3e43;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+}
+
+.theme-toggle svg {
+  width: 17px;
+  height: 17px;
+}
+
+.note-kicker {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.brand-icon,
+.sidebar-note,
+.region-tile,
+.library-card,
+.detail-card,
+.viewer-card,
+.mode-card,
+.question-card,
+.stat-card,
+.history {
+  border-radius: 4px;
+}
+
+:root[data-theme="dark"] .viewer-card,
+:root[data-theme="dark"] .detail-card {
+  box-shadow: 0 1px 5px #0004;
+}

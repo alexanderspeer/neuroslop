@@ -1,0 +1,67 @@
+/* Native-resolution cortical atlas workspace. */
+.native-source{border:1px solid #e6e9ee;border-radius:5px;background:#f8fafb;color:#8c98a8;font-size:10px;padding:9px 6px;white-space:nowrap}
+.source-model{display:block;font-size:9px;color:#ae876c;margin-top:10px;word-break:break-word}
+.deep-controls{max-height:90px;overflow-y:auto}
+[hidden]{display:none!important}
+.anatomy-layer-row{display:flex;gap:16px;align-items:center;margin:0 18px 14px}
+.anatomy-layer-row>label{font-size:9px;color:#929ba8;display:flex;align-items:center;gap:10px}
+.anatomy-layer-row select,.quiz-pool select{font:11px var(--font);color:#596b7e;border:1px solid #dfe5eb;background:#f8fafb;border-radius:6px;padding:10px;max-width:100%}
+.anatomy-layer-row>label:first-child{flex:1}
+.anatomy-layer-row select{flex:1;min-width:0}
+#opacity-control{font-size:8px;flex-direction:column;gap:4px;white-space:nowrap}
+#cortex-opacity{width:85px;accent-color:#d59477}
+.deep-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid #edf0f3;background:#fbfcfd}
+.deep-controls>span{font-size:7px;letter-spacing:1px;color:#9aa4b1}
+.deep-controls label{font-size:9px;color:#7c8a9a;display:flex;align-items:center;gap:4px;cursor:pointer}
+.deep-controls input{margin:0;accent-color:#c99478;width:12px;height:12px}
+.anatomy-detail{display:block;padding:10px 12px;margin-top:13px;border-left:2px solid #d9b49c;background:#fbf8f4;font-size:10px;line-height:1.7;color:#a28e7b}
+.region-kind-tabs{display:flex;gap:7px;flex-wrap:wrap}
+.region-kind-tabs button{padding:8px 11px;border:1px solid #e3e7ed;border-radius:6px;background:white;font-size:10px;color:#8b97a5}
+.region-kind-tabs button.selected{background:#fff5ed;border-color:#dcbda6;color:#aa7d60}
+.quiz-pool{margin:20px 0}
+.quiz-pool label{font-size:11px;color:#8593a2;display:flex;gap:14px;align-items:center}
+.quiz-pool select{flex:1;min-width:0}
+.coverage-row{display:grid;grid-template-columns:minmax(0,1fr) 55px minmax(90px,1fr);align-items:center;gap:14px;border-top:1px solid #eef0f3;padding:12px 0;font-size:11px;color:#8390a0}
+.coverage-row>span:nth-child(2){text-align:right}
+.coverage-track{height:5px;background:#f0f1f4;border-radius:5px;overflow:hidden}
+.coverage-track i{display:block;height:100%;border-radius:5px;background:#dfaa8e}
+.atlas-coverage>p{font-size:11px;line-height:1.7;color:#9aa3af}
+@media(max-width:650px){.anatomy-layer-row{margin:0 11px 12px;gap:8px}.anatomy-layer-row select{font-size:9px;padding:8px 5px}.anatomy-layer-row>label{gap:6px;font-size:8px}.deep-controls{padding:10px 12px;gap:9px}.deep-controls label{font-size:8px}.region-kind-tabs button{font-size:9px;padding:7px 9px}.quiz-pool label{flex-direction:column;align-items:flex-start}.quiz-pool select{width:100%}}
+.atlas-controls{display:flex;align-items:flex-end;gap:10px;padding:0 18px 15px;border-bottom:1px solid #f0f1f4}
+.atlas-controls label{display:flex;flex-direction:column;gap:5px;font-size:8px;letter-spacing:.5px;color:#929ba8;min-width:0;flex:1}
+.atlas-controls select,.atlas-search-row select{border:1px solid #e6e9ee;border-radius:5px;background:#fbfcfd;color:#667386;font:10px var(--font);padding:8px 5px;min-width:0;width:100%;outline-color:#dba98d}
+.atlas-controls button{border:1px solid #e6e9ee;border-radius:5px;padding:8px 9px;font-size:10px;background:#fff;height:32px}
+.atlas-controls button.active{background:#fff1e8;border-color:#e3b49b;color:#ae795a}
+#brain-stage{height:430px}
+.stage-title{top:17px}
+.stage-title span{font-size:8px}
+.brain-label{max-width:calc(100% - 30px);font-size:10px;gap:6px}
+.brain-label b{overflow-wrap:anywhere}
+.detail-card h2{font-size:23px;line-height:1.3}
+.detail-card{display:flex;flex-direction:column}
+.detail-top{margin-bottom:15px}
+.detail-description{min-height:0}
+.detail-card .connection-card{margin-top:22px}
+.detail-pagination{margin-top:auto;flex-shrink:0}
+.detail-card #quiz-region{margin-bottom:18px}
+.detail-card .region-category{font-size:8px;line-height:1.6}
+.detail-card .function-tags{margin-bottom:2px}
+.atlas-search-row{display:flex;align-items:center;gap:12px;margin:17px 0}
+.atlas-search-row .search-box{max-width:500px;padding:9px 13px}
+.atlas-search-row select{width:130px;font-size:11px;height:35px}
+.atlas-search-row>span{font-size:10px;color:#929ba8;margin-left:auto;white-space:nowrap}
+#region-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-height:285px;overflow:auto;padding:3px 5px 6px 1px;scrollbar-width:thin;scrollbar-color:#d9dee5 transparent}
+.region-tile{min-height:96px;padding:14px 12px}
+.region-tile h3{font-size:11px;line-height:1.5;margin:8px 0 5px}
+.region-tile p{font-size:9px}
+.parcel-hemi{font-size:8px;letter-spacing:.5px;color:#9aa2af;display:block;padding-right:12px}
+.library-card h2{font-size:19px;line-height:1.4}
+.library-card .eyebrow{line-height:1.5}
+.answer{line-height:1.7}
+.answer>span{flex-shrink:0}
+.atlas-controls select:focus-visible{outline:2px solid #dba98d}
+.viewer-card:fullscreen #brain-stage{height:auto}
+@media(min-width:1450px){#brain-stage{height:510px}.detail-card h2{font-size:26px}.detail-description{font-size:12px}.detail-card .connection-card{margin-top:30px}}
+@media(max-width:1150px){.atlas-controls{padding:0 11px 13px;gap:6px}.atlas-controls select{font-size:8px}.atlas-controls label{font-size:7px}.quality{display:none}.detail-card h2{font-size:22px}}
+@media(max-width:900px){.explorer-layout{grid-template-columns:minmax(0,1fr)}.detail-card{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;padding:20px}.detail-top{grid-column:1 / -1;margin-bottom:6px}.detail-card .region-category,.detail-card h2,.detail-tagline,.detail-description{grid-column:1}.detail-card .section-label{grid-column:2;grid-row:2;margin:0 0 10px}.detail-card .function-tags{grid-column:2;grid-row:3 / 5;align-content:flex-start}.detail-card .connection-card{grid-column:2;grid-row:5 / 7;margin:0 0 15px}.detail-card #quiz-region{grid-column:1;grid-row:6;margin-top:17px}.detail-pagination{grid-column:1 / -1}.atlas-controls select{font-size:10px}.atlas-controls label{font-size:8px}.quality{display:block}#brain-stage{height:445px}}
+@media(max-width:650px){.quality{display:none}.atlas-controls{gap:6px;padding:0 11px 11px}.atlas-controls select{font-size:8px;padding:8px 3px}.atlas-controls label{font-size:7px}.atlas-controls button{font-size:8px;padding:8px 6px;height:29px}#brain-stage{height:350px}.viewer-footer{font-size:7px}.viewer-footer i{padding:0 2px}.detail-card{display:flex;gap:0}.detail-card .section-label{margin-top:18px}.detail-card .connection-card{margin-top:18px}.detail-card #quiz-region{margin:0 0 15px}.detail-pagination{margin-top:0}.detail-card h2{font-size:25px}.atlas-search-row{gap:7px;flex-wrap:wrap}.atlas-search-row .search-box{min-width:190px}.atlas-search-row input{font-size:10px}.atlas-search-row select{width:100px;font-size:9px}.atlas-search-row>span{display:none}#region-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:315px}.region-tile{min-height:105px}.region-tile h3{font-size:11px}.section-heading h2>span{font-size:7px}.brain-label{font-size:9px;max-width:240px}.stage-title strong{font-size:10px}.stage-title span{font-size:7px}}

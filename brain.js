@@ -1,0 +1,202 @@
+import * as THREE from 'three';
+import {OrbitControls} from './vendor/OrbitControls.js';
+import {regions,atlas} from './data.js';
+
+const regionByLabel=new Map(regions.map(r=>[r.label,r]));
+const regionById=new Map(regions.map(r=>[r.id,r]));
+const transform=([x,y,z])=>new THREE.Vector3(-y,z-10,-x);
+const DEFAULT='spl-11';
+
+async function loadPack(pack,onProgress){
+  const response=await fetch(`./assets/spl/${pack.file}`);
+  if(!response.ok)throw new Error(`Could not load supplied atlas group: ${pack.group}`);
+  const buffer=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const view=new DataView(buffer);
+  if(view.getUint32(0,true)!==0x53504C41||view.getUint32(4,true)!==1)throw new Error('Invalid SPL model pack');
+  const count=view.getUint32(8,true),models=[];
+  let offset=12;
+  for(let i=0;i<count;i++){
+    const label=view.getUint32(offset,true),vertices=view.getUint32(offset+4,true),triangles=view.getUint32(offset+8,true),hasNormals=view.getUint32(offset+12,true);offset+=16;
+    const positions=new Float32Array(buffer,offset,vertices*3);offset+=vertices*12;
+    const indices=new Uint32Array(buffer,offset,triangles*3);offset+=triangles*12;
+    const normals=hasNormals?new Float32Array(buffer,offset,vertices*3):null;
+    if(normals)offset+=vertices*12;
+    models.push({label,positions,indices,normals});
+  }
+  if(offset!==buffer.byteLength)throw new Error('SPL model pack length mismatch');
+  onProgress();
+  return models;
+}
+
+export async function createBrain(onSelect){
+  const host=document.querySelector('#canvas-host');
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setClearColor(0xffffff,0);
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.1;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,1,.1,2500);
+  const controls=new OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true;controls.enablePan=true;controls.screenSpacePanning=true;
+  controls.minDistance=18;controls.maxDistance=1200;
+  scene.add(new THREE.AmbientLight(0xffffff,1));
+  for(const [color,intensity,position] of [[0xfff7ef,2.6,[-120,180,230]],[0xe7edff,1.6,[130,50,-200]],[0xffffff,.8,[-40,-180,0]]]){
+    const light=new THREE.DirectionalLight(color,intensity);light.position.set(...position);scene.add(light);
+  }
+  const meshes=[],meshById=new Map(),neutral=new THREE.Color('#d9dce1');
+  let selected=DEFAULT,focus=false,showLabel=true,hemisphere='both',isolated=false,currentView='anterior',dirty=true,layer='deep',cortexOpacity=.12,quizHighlight=false;
+  const enabledGroups=new Set(['deep','thalamus','hypothalamus','brainstem']);
+  let loaded=0;
+  const packs=await Promise.all(atlas.packs.map(pack=>loadPack(pack,()=>{
+    const message=document.querySelector('#model-loading span');
+    if(message)message.textContent=`Loading your SPL-PNL meshes · ${++loaded}/${atlas.packs.length} anatomical groups`;
+  })));
+  for(const data of packs.flat()){
+    const r=regionByLabel.get(data.label);
+    if(!r)throw new Error(`Unrecognized source label: ${data.label}`);
+    const geometry=new THREE.BufferGeometry();
+    // Rigid axis permutation only. These are the user's exact VTK coordinates.
+    for(let i=0;i<data.positions.length;i+=3){
+      const x=data.positions[i],y=data.positions[i+1],z=data.positions[i+2];
+      data.positions[i]=-y;data.positions[i+1]=z-10;data.positions[i+2]=-x;
+      if(data.normals){
+        const nx=data.normals[i],ny=data.normals[i+1],nz=data.normals[i+2];
+        data.normals[i]=-ny;data.normals[i+1]=nz;data.normals[i+2]=-nx;
+      }
+    }
+    geometry.setAttribute('position',new THREE.BufferAttribute(data.positions,3));
+    geometry.setIndex(new THREE.BufferAttribute(data.indices,1));
+    if(data.normals)geometry.setAttribute('normal',new THREE.BufferAttribute(data.normals,3));
+    else geometry.computeVertexNormals();
+    geometry.computeBoundingSphere();
+    const material=new THREE.MeshStandardMaterial({color:r.color,roughness:.73,side:THREE.DoubleSide});
+    const mesh=new THREE.Mesh(geometry,material);mesh.name=r.id;mesh.userData.region=r;
+    scene.add(mesh);meshes.push(mesh);meshById.set(r.id,mesh);
+  }
+  const region=()=>regionById.get(selected);
+  const centerOf=r=>transform(r.center);
+  const visibleSide=r=>hemisphere==='both'||r.hemisphere===hemisphere||r.hemisphere==='midline';
+  function syncUI(){
+    document.querySelector('#hemisphere-select').value=hemisphere;
+    document.querySelector('#anatomy-layer').value=layer;
+    document.querySelector('#deep-controls').hidden=layer==='cortex';
+    document.querySelector('#opacity-control').hidden=layer!=='context';
+    document.querySelector('#cortex-opacity').value=cortexOpacity;
+    document.querySelector('#isolate-region').classList.toggle('active',isolated);
+    document.querySelector('#isolate-region').setAttribute('aria-pressed',String(isolated));
+    document.querySelectorAll('[data-structure-group]').forEach(input=>input.checked=enabledGroups.has(input.dataset.structureGroup));
+  }
+  function updateMaterials(){
+    for(const mesh of meshes){
+      const r=mesh.userData.region,active=r.id===selected,cortex=r.type==='cortex';
+      mesh.visible=visibleSide(r)&&(!isolated||active)&&(cortex?layer!=='deep':layer!=='cortex'&&enabledGroups.has(r.group));
+      const context=cortex&&layer==='context';
+      const dimmed=focus&&!active;
+      const transparent=context||focus;
+      const side=(context||dimmed)?THREE.FrontSide:THREE.DoubleSide;
+      if(mesh.material.transparent!==transparent||mesh.material.side!==side)mesh.material.needsUpdate=true;
+      mesh.material.color.set(quizHighlight&&active?'#d99154':context||dimmed?neutral:r.color);
+      mesh.material.opacity=context?cortexOpacity:dimmed?.13:1;
+      mesh.material.transparent=transparent;
+      mesh.material.depthWrite=!context&&(!focus||active);
+      mesh.material.side=side;
+      mesh.renderOrder=focus&&active?10:context?0:1;
+    }
+    syncUI();dirty=true;
+  }
+  function setView(view='lateral',close=false){
+    currentView=view;
+    const side=hemisphere==='right'?-1:1,r=region();
+    const target=close?centerOf(r):new THREE.Vector3(5,-10,hemisphere==='both'?0:side*15);
+    const directions={
+      medial:[0,.06,-side],superior:[0,1,.06*side],inferior:[-.08,-1,.06*side],
+      anterior:[-1,.04,.15*side],posterior:[1,.03,-.15*side],lateral:[-.04,.04,side],
+    };
+    const size=Math.max(...r.bounds[0].map((v,i)=>r.bounds[1][i]-v));
+    const distance=close?Math.max(65,size*3.3):layer==='deep'?240:350;
+    camera.position.copy(target).addScaledVector(new THREE.Vector3(...directions[view]).normalize(),distance);
+    controls.target.copy(target);controls.update();
+    document.querySelector('#view-name').textContent=`${hemisphere==='both'?'Bilateral + midline':hemisphere==='left'?'Left + midline':'Right + midline'} · ${view} · SPL-PNL`;
+    document.querySelector('#camera-select').value=view;
+    document.querySelectorAll('.orientation').forEach(el=>el.style.display=view==='lateral'&&hemisphere!=='right'?'':'none');
+    dirty=true;
+  }
+  updateMaterials();setView('anterior');
+  const label=document.querySelector('#brain-label');
+  const resize=()=>{
+    const {width,height}=host.getBoundingClientRect();if(!width||!height)return;
+    renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();dirty=true;
+  };
+  new ResizeObserver(resize).observe(host);resize();
+  controls.addEventListener('change',()=>{dirty=true;});
+  controls.addEventListener('start',()=>{
+    document.querySelector('#view-name').textContent='Free orbit · right-drag to pan · native SPL-PNL meshes';
+    document.querySelectorAll('.orientation').forEach(el=>el.style.display='none');
+  });
+  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+  let start={x:0,y:0};
+  renderer.domElement.addEventListener('pointerdown',e=>{start={x:e.clientX,y:e.clientY};});
+  renderer.domElement.addEventListener('pointerup',e=>{
+    if(e.button!==0||Math.hypot(e.clientX-start.x,e.clientY-start.y)>5)return;
+    const rect=renderer.domElement.getBoundingClientRect();
+    pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);
+    raycaster.setFromCamera(pointer,camera);
+    const targets=meshes.filter(m=>m.visible&&!(layer==='context'&&m.userData.region.type==='cortex'));
+    const hits=raycaster.intersectObjects(targets);
+    const hit=hits.find(h=>h.object.material.opacity===1)||hits[0];
+    if(hit)onSelect(hit.object.name,{navigate:false});
+  });
+  function updateLabel(){
+    const r=region(),point=centerOf(r).project(camera),w=host.clientWidth,h=host.clientHeight;
+    label.style.left=`${Math.max(15,Math.min(w-label.offsetWidth-15,(point.x+1)/2*w-70))}px`;
+    label.style.top=`${Math.max(65,Math.min(h-55,(-point.y+1)/2*h-65))}px`;
+    label.style.display=showLabel&&meshById.get(selected).visible&&point.z<1?'flex':'none';
+  }
+  function animate(){
+    requestAnimationFrame(animate);
+    if(host.clientWidth&&host.clientHeight){controls.update();if(dirty){updateLabel();renderer.render(scene,camera);dirty=false;}}
+  }
+  animate();document.querySelector('#model-loading').remove();
+  return {
+    select(id,navigate=true){
+      if(!regionById.has(id))return;
+      selected=id;
+      if(navigate){
+        const r=region();
+        hemisphere=r.hemisphere==='midline'?'both':r.hemisphere;
+        if(r.type==='cortex')layer='cortex';
+        else{if(layer==='cortex')layer='deep';if(r.group==='sulci')layer='context';enabledGroups.add(r.group);}
+        updateMaterials();setView(r.view,r.group==='head-neck');
+      }else updateMaterials();
+    },
+    focus(value){focus=value;updateMaterials();},
+    isolate(value){isolated=value;updateMaterials();setView(region().view,value||region().group==='head-neck');},
+    labels(value){showLabel=value;dirty=true;},
+    hemisphere(value){hemisphere=value;updateMaterials();setView(currentView,region().group==='head-neck');},
+    layer(value){layer=value;isolated=false;updateMaterials();setView(currentView,region().group==='head-neck');},
+    group(group,visible){if(visible)enabledGroups.add(group);else enabledGroups.delete(group);updateMaterials();},
+    opacity(value){cortexOpacity=value;updateMaterials();},
+    view(value){if(value==='medial'&&hemisphere==='both'&&region().hemisphere!=='midline'){hemisphere=region().hemisphere;updateMaterials();}setView(value,isolated||region().group==='head-neck');},
+    reset(){selected=DEFAULT;isolated=false;focus=false;hemisphere='both';layer='deep';enabledGroups.clear();['deep','thalamus','hypothalamus','brainstem'].forEach(g=>enabledGroups.add(g));updateMaterials();setView('anterior');},
+    zoom(factor){camera.position.sub(controls.target).multiplyScalar(factor).add(controls.target);controls.update();dirty=true;},
+    snapshot(id){
+      const old={selected,focus,hemisphere,isolated,layer,quizHighlight,groups:[...enabledGroups],view:currentView,position:camera.position.clone(),target:controls.target.clone(),viewName:document.querySelector('#view-name').textContent};
+      const oldSize=renderer.getSize(new THREE.Vector2());
+      selected=id;focus=true;quizHighlight=true;hemisphere=region().hemisphere==='midline'?'both':region().hemisphere;
+      layer=region().type==='cortex'?'cortex':'deep';enabledGroups.add(region().group);
+      // Native geometry stays unchanged; faded neighbors expose buried parcels.
+      isolated=false;
+      updateMaterials();setView(region().view,true);
+      renderer.setSize(700,350,false);camera.aspect=2;camera.updateProjectionMatrix();renderer.render(scene,camera);
+      const image=renderer.domElement.toDataURL('image/png');
+      ({selected,focus,hemisphere,isolated,layer,quizHighlight}=old);currentView=old.view;
+      enabledGroups.clear();old.groups.forEach(g=>enabledGroups.add(g));
+      updateMaterials();camera.position.copy(old.position);controls.target.copy(old.target);controls.update();
+      document.querySelector('#view-name').textContent=old.viewName;document.querySelector('#camera-select').value=old.view;
+      renderer.setSize(oldSize.x,oldSize.y,false);camera.aspect=oldSize.x/oldSize.y;camera.updateProjectionMatrix();dirty=true;
+      return image;
+    }
+  };
+}
