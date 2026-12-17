@@ -146,6 +146,8 @@ const quizPoolOptions=()=>['Cerebral cortex','Subcortical systems','Connections 
 }).join('');
 $('.nav-count').textContent=counts.total;$('#total-regions').textContent=counts.total;
 $('#atlas-lobe').innerHTML='<option value="">All anatomical groups</option>'+Object.entries(groupNames).map(([key,name])=>`<option value="${key}">${name}</option>`).join('');
+$('#anatomy-layer').insertAdjacentHTML('beforeend',`<optgroup label="Quiz groups">${Object.entries(quizPools).map(([id,pool])=>`<option value="quiz:${id}">${pool.label} · ${quizPoolRegions(id).length}</option>`).join('')}</optgroup>`);
+let activeExplorePool=null;
 $('#deep-controls').innerHTML='<span>SHOW</span>'+Object.entries(groupNames).filter(([key])=>key!=='cortex').map(([key,name])=>`<label><input type="checkbox" data-structure-group="${key}" ${['deep','thalamus','hypothalamus','brainstem'].includes(key)?'checked':''}> ${name}</label>`).join('');
 document.querySelectorAll('[data-region-kind]').forEach(b=>b.textContent=({all:`All · ${counts.total}`,cortex:`Cortex · ${counts.cortex}`,internal:`Internal anatomy · ${counts.internal}`,external:`Head & neck · ${counts.external}`})[b.dataset.regionKind]);
 function art(r){return `<div class="region-art" style="--region-color:${r.color}">${brainArt}</div>`;}
@@ -172,7 +174,7 @@ function selectRegion(id,{navigate=true}={}){
 }
 function renderRegionGrid(){
   const query=$('#atlas-search').value.toLowerCase().trim(),lobe=$('#atlas-lobe').value;
-  const filtered=regions.filter(r=>inPool(r,regionKind)&&(!lobe||r.group===lobe)&&[r.name,r.sourceName,r.key,...r.functions].join(' ').toLowerCase().includes(query));
+  const filtered=regions.filter(r=>inPool(r,regionKind)&&(!activeExplorePool||quizPools[activeExplorePool].matches(r))&&(!lobe||r.group===lobe)&&[r.name,r.sourceName,r.key,...r.functions].join(' ').toLowerCase().includes(query));
   $('#atlas-results').textContent=`${filtered.length} regions`;
   $('#region-grid').innerHTML=filtered.map(r=>`<button class="region-tile ${r.id===selected?'selected':''}" data-region="${r.id}" style="--region-color:${r.color}" aria-pressed="${r.id===selected}"><span class="tile-dot"></span><span class="parcel-hemi">${r.hemisphere==='left'?'L':r.hemisphere==='right'?'R':'Midline'} · ${r.lobe}</span><h3>${r.title}</h3><p>${r.short}</p></button>`).join('')||'<p class="empty-state">No matching structures. Try a different search.</p>';
   document.querySelectorAll('.region-tile').forEach(el=>el.onclick=()=>selectRegion(el.dataset.region));
@@ -221,7 +223,7 @@ $('#brain-label').onclick=()=>{if(innerWidth<650) $('.detail-card').scrollIntoVi
 function setFocus(value){focus=value;brain?.focus(value);$('#view-3d').classList.toggle('selected',!value);$('#view-focus').classList.toggle('selected',value);}
 $('#view-3d').onclick=()=>setFocus(false);$('#view-focus').onclick=()=>setFocus(true);
 $('#zoom-in').onclick=()=>brain?.zoom(.87);$('#zoom-out').onclick=()=>brain?.zoom(1.15);
-$('#reset-view').onclick=()=>{brain?.reset();selectRegion('spl-11');setFocus(false);brain?.hemisphere('both');$('#isolate-region').setAttribute('aria-pressed','false');};
+$('#reset-view').onclick=()=>{activeExplorePool=null;renderRegionGrid();brain?.reset();selectRegion('spl-11');setFocus(false);brain?.hemisphere('both');$('#isolate-region').setAttribute('aria-pressed','false');};
 $('#hemisphere-select').onchange=e=>{
   const side=e.target.value;
   if(side!=='both'){const current=regions.find(r=>r.id===selected),counterpart=regions.find(r=>r.hemisphere===side&&r.key===current.key);if(counterpart)selectRegion(counterpart.id,{navigate:false});}
@@ -229,6 +231,17 @@ $('#hemisphere-select').onchange=e=>{
 };
 $('#anatomy-layer').onchange=e=>{
   const value=e.target.value,current=regions.find(r=>r.id===selected);
+  if(value.startsWith('quiz:')){
+    const poolId=value.slice(5),pool=quizPoolRegions(poolId);
+    activeExplorePool=poolId;$('#atlas-lobe').value='';regionKind='all';
+    document.querySelectorAll('[data-region-kind]').forEach(b=>b.classList.toggle('selected',b.dataset.regionKind==='all'));
+    if(pool.length)selectRegion(pool[0].id,{navigate:false});
+    renderRegionGrid();
+    brain?.pool(pool.map(r=>r.id),value);
+    return;
+  }
+  activeExplorePool=null;
+  renderRegionGrid();
   brain?.layer(value);
   if(value==='cortex'&&current.type!=='cortex')selectRegion('spl-1024');
   if((value!=='cortex'&&current.type==='cortex')||(value==='whole'&&current.group==='head-neck'))selectRegion('spl-11');

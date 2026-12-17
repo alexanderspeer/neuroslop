@@ -165,9 +165,11 @@ export async function createBrain(onSelect){
       selected=id;
       if(navigate){
         const r=region();
-        if(layer!=='whole')hemisphere=r.hemisphere==='midline'?'both':r.hemisphere;
-        if(r.type==='cortex')layer='cortex';
-        else{if(layer==='cortex')layer='deep';if(r.group==='sulci')layer='context';enabledGroups.add(r.group);}
+        if(!customPool){
+          if(layer!=='whole')hemisphere=r.hemisphere==='midline'?'both':r.hemisphere;
+          if(r.type==='cortex')layer='cortex';
+          else{if(layer==='cortex')layer='deep';if(r.group==='sulci')layer='context';enabledGroups.add(r.group);}
+        }
         updateMaterials();setView(layer==='whole'?'anterior':r.view,layer!=='whole'&&r.group==='head-neck');
       }else updateMaterials();
     },
@@ -176,7 +178,7 @@ export async function createBrain(onSelect){
     labels(value){showLabel=value;dirty=true;},
     hemisphere(value){hemisphere=value;updateMaterials();setView(currentView,region().group==='head-neck');},
     layer(value){
-      layer=value;isolated=false;
+      customPool=null;customPoolOption='';layer=value;isolated=false;
       if(value==='whole'){
         enabledGroups.clear();
         ['deep','thalamus','hypothalamus','brainstem','cerebellum','tracts','ventricles','sulci'].forEach(g=>enabledGroups.add(g));
@@ -185,16 +187,23 @@ export async function createBrain(onSelect){
       }
       updateMaterials();setView(currentView,region().group==='head-neck');
     },
+    pool(ids,option){
+      customPool=new Set(ids);customPoolOption=option;isolated=false;
+      layer=ids.every(id=>regionById.get(id)?.type==='cortex')?'cortex':'whole';
+      enabledGroups.clear();ids.forEach(id=>{const r=regionById.get(id);if(r)enabledGroups.add(r.group);});
+      hemisphere='both';updateMaterials();
+    },
     group(group,visible){if(visible)enabledGroups.add(group);else enabledGroups.delete(group);updateMaterials();},
     opacity(value){cortexOpacity=value;updateMaterials();},
     view(value){if(value==='medial'&&hemisphere==='both'&&region().hemisphere!=='midline'){hemisphere=region().hemisphere;updateMaterials();}setView(value,isolated||region().group==='head-neck');},
-    reset(){selected=DEFAULT;isolated=false;focus=false;hemisphere='both';layer='whole';enabledGroups.clear();['deep','thalamus','hypothalamus','brainstem','cerebellum','tracts','ventricles','sulci'].forEach(g=>enabledGroups.add(g));updateMaterials();setView('anterior');},
+    reset(){selected=DEFAULT;isolated=false;focus=false;hemisphere='both';layer='whole';customPool=null;customPoolOption='';enabledGroups.clear();['deep','thalamus','hypothalamus','brainstem','cerebellum','tracts','ventricles','sulci'].forEach(g=>enabledGroups.add(g));updateMaterials();setView('anterior');},
     zoom(factor){camera.position.sub(controls.target).multiplyScalar(factor).add(controls.target);controls.update();dirty=true;},
     snapshot(id){
-      const old={selected,focus,hemisphere,isolated,layer,quizHighlight,groups:[...enabledGroups],view:currentView,position:camera.position.clone(),target:controls.target.clone(),viewName:document.querySelector('#view-name').textContent};
+      const old={selected,focus,hemisphere,isolated,layer,quizHighlight,customPool,customPoolOption,groups:[...enabledGroups],view:currentView,position:camera.position.clone(),target:controls.target.clone(),viewName:document.querySelector('#view-name').textContent};
       const oldSize=renderer.getSize(new THREE.Vector2());
       selected=id;focus=true;quizHighlight=true;hemisphere=region().hemisphere==='midline'?'both':region().hemisphere;
       layer=region().type==='cortex'?'cortex':'deep';
+      customPool=null;customPoolOption='';
       enabledGroups.clear();
       if(region().type!=='cortex')enabledGroups.add(region().group);
       // Native geometry stays unchanged; faded neighbors expose buried parcels.
@@ -202,7 +211,7 @@ export async function createBrain(onSelect){
       updateMaterials();setView(region().view,true);
       renderer.setSize(700,350,false);camera.aspect=2;camera.updateProjectionMatrix();renderer.render(scene,camera);
       const image=renderer.domElement.toDataURL('image/png');
-      ({selected,focus,hemisphere,isolated,layer,quizHighlight}=old);currentView=old.view;
+      ({selected,focus,hemisphere,isolated,layer,quizHighlight,customPool,customPoolOption}=old);currentView=old.view;
       enabledGroups.clear();old.groups.forEach(g=>enabledGroups.add(g));
       updateMaterials();camera.position.copy(old.position);controls.target.copy(old.target);controls.update();
       document.querySelector('#view-name').textContent=old.viewName;document.querySelector('#camera-select').value=old.view;
