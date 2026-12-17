@@ -1,7 +1,7 @@
 const MANIFEST_URL = './assets/spl/volumes/volumes.json';
 const PLANES = {
   axial: {
-    name: 'Axial / transverse',
+    name: 'Horizontal · axial',
     axis: 'j',
     top: 'ANTERIOR',
     bottom: 'POSTERIOR',

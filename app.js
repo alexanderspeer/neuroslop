@@ -144,7 +144,7 @@ const quizPoolOptions=()=>['Cerebral cortex','Subcortical systems','Connections 
     .map(([id,pool])=>`<option value="${id}">${pool.label} · ${quizPoolRegions(id).length}</option>`).join('');
   return `<optgroup label="${section}">${options}</optgroup>`;
 }).join('');
-$('.nav-count').textContent=counts.total;$('#total-regions').textContent=counts.total;
+$('#total-regions').textContent=counts.total;
 $('#atlas-lobe').innerHTML='<option value="">All anatomical groups</option>'+Object.entries(groupNames).map(([key,name])=>`<option value="${key}">${name}</option>`).join('');
 $('#anatomy-layer').insertAdjacentHTML('beforeend',`<optgroup label="Quiz groups">${Object.entries(quizPools).map(([id,pool])=>`<option value="quiz:${id}">${pool.label} · ${quizPoolRegions(id).length}</option>`).join('')}</optgroup>`);
 let activeExplorePool=null;
@@ -152,7 +152,37 @@ $('#deep-controls').innerHTML='<span>SHOW</span>'+Object.entries(groupNames).fil
 document.querySelectorAll('[data-region-kind]').forEach(b=>b.textContent=({all:`All · ${counts.total}`,cortex:`Cortex · ${counts.cortex}`,internal:`Internal anatomy · ${counts.internal}`,external:`Head & neck · ${counts.external}`})[b.dataset.regionKind]);
 function art(r){return `<div class="region-art" style="--region-color:${r.color}">${brainArt}</div>`;}
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const functionBullets=r=>`<ul class="region-function-list">${r.functions.map(f=>`<li>${escapeHTML(f)}</li>`).join('')}</ul>`;
+const functionDetail=label=>{
+  const text=label.toLowerCase();
+  const patterns=[
+    [/retinal signal transmission|prechiasmatic visual pathway/,`Carries output from retinal ganglion cells in the eye toward the optic chiasm, before the visual pathways partially cross.`],
+    [/postchiasmatic visual pathway|visual hemifield transmission/,`Carries information about the opposite visual hemifield from both eyes toward thalamic and other visual targets.`],
+    [/geniculostriate|visual relay|retinal input processing/,`Relays retinal information through the lateral geniculate pathway toward primary visual cortex.`],
+    [/cerebrospinal|csf passage|csf pathway|ventricular continuity|ventricular extension/,`Provides a route or compartment for cerebrospinal fluid within the connected ventricular system.`],
+    [/jaw elevation|jaw protrusion|masticatory movement/,`Contributes to moving the jaw during a defined chewing action, such as biting or grinding food.`],
+    [/eye (ab|ad)duction|eye elevation|eye depression|eye intorsion/,`Moves the eye in a specific direction to keep a target in view as gaze shifts.`],
+    [/action selection|selection/,`Helps choose among competing actions in light of the current goal and expected outcome.`],
+    [/cognitive control|executive control|executive processing|higher-order control/,`Supports keeping a goal active, monitoring progress, and adjusting behavior when a task changes.`],
+    [/goal-directed learning|reward learning|outcome evaluation/,`Helps connect choices with their consequences so future decisions can be adjusted.`],
+    [/working memory/,`Keeps a small amount of task-relevant information available while you use it, such as holding an instruction in mind.`],
+    [/memory|mnemonic|episodic|autobiographical|relational|contextual|prospective|retrieval/,`Helps encode, link, or retrieve information so an event can be remembered in context.`],
+    [/visual|vision|retinal|optic|eye|gaze|object|scene|contour|orientation|form|face|color|spatial attention/,`Contributes to analyzing visual input and selecting details relevant to the current task.`],
+    [/auditory|sound|speech perception|frequency|phonological/,`Helps analyze sound patterns, supporting recognition of speech or meaningful environmental sounds.`],
+    [/speech|language|semantic|word|phonological/,`Supports selecting, understanding, or producing language with connected cortical areas.`],
+    [/motor|movement|action|jaw|eye (ab|ad)duction|muscle|limb|posture|balance|coordination|skilled/,`Helps prepare, coordinate, or adjust movement; the result depends on a wider circuit.`],
+    [/attention|arousal|orienting|salience/,`Helps prioritize relevant signals and orient processing toward what matters in the situation.`],
+    [/emotion|affect|reward|motivation|value/,`Contributes to evaluating emotional or motivational significance and shaping a response.`],
+    [/sensory|somatosens|touch|body sensation|taste|interoception/,`Helps process or relay information about the body and its sensory state.`],
+    [/autonomic|homeostatic|endocrine|hormone|circadian|vasopressin|oxytocin|melatonin|breathing/,`Contributes to coordinating internal body state through autonomic or endocrine signaling.`],
+    [/relay|pathway|communication|connection|conduction|projection|signal|connectivity/,`Carries or coordinates information between connected regions as part of a distributed network.`],
+    [/csf|ventricular|fluid|cavity/,`Supports cerebrospinal-fluid flow or provides a landmark for understanding that system.`],
+    [/sulcal|landmark|boundary|anatom|surface navigation|gyral/,`Provides a reference for identifying neighboring structures in an atlas or scan.`],
+    [/cerebellar|learning|error/,`Contributes to comparing intended and actual outcomes, helping refine performance through practice.`],
+  ];
+  return patterns.find(([pattern])=>pattern.test(text))?.[1]||`Contributes to ${text} through connections with other brain regions rather than acting alone.`;
+};
+const functionBullets=r=>`<ul class="region-function-list">${r.functions.map(f=>`<li><strong>${escapeHTML(f)}:</strong> ${escapeHTML(functionDetail(f))}</li>`).join('')}</ul>`;
+const exampleBlock=r=>`<div class="region-example"><span>EXAMPLE USE</span><p>${escapeHTML(r.example)}</p></div>`;
 function selectRegion(id,{navigate=true}={}){
   const r=regions.find(r=>r.id===id);if(!r)return;
   selected=id;
@@ -162,8 +192,8 @@ function selectRegion(id,{navigate=true}={}){
   $('#detail-description').textContent=r.description;
   if(r.detail){const note=document.createElement('span');note.className='anatomy-detail';note.textContent=r.detail;$('#detail-description').append(note);}
   const source=document.createElement('a');source.className='source-model';source.href=r.sourceURL;source.download=r.source.split('/').at(-1);source.textContent=`Supplied VTK · label ${r.label} ↗`;$('#detail-description').append(source);
-   $('#detail-functions').innerHTML=r.functions.map(f=>`<li>${escapeHTML(f)}</li>`).join('');
-  $('#detail-example').textContent=r.example;
+   $('#detail-functions').innerHTML=r.functions.map(f=>`<li><strong>${escapeHTML(f)}:</strong> ${escapeHTML(functionDetail(f))}</li>`).join('');
+   $('#detail-example').innerHTML=`<span>EXAMPLE USE</span><p>${escapeHTML(r.example)}</p>`;
   $('#region-number').textContent=String(regions.indexOf(r)+1).padStart(2,'0');
   $('#brain-label b').textContent=r.name;
   $('#brain-label>span').style.background=r.color;
@@ -254,7 +284,7 @@ $('#info-dialog').addEventListener('click',e=>{if(e.target===$('#info-dialog')){
 function renderLibrary(){
   const query=$('#region-search').value.toLowerCase().trim();
   const filtered=regions.filter(r=>(!savedOnly||state.saved.includes(r.id))&&[r.name,r.key,r.lobe,r.description,...r.functions].join(' ').toLowerCase().includes(query));
-    $('#library-grid').innerHTML=filtered.map(r=>`<article class="library-card"><div class="library-card-top">${art(r)}<button class="icon-btn ${state.saved.includes(r.id)?'saved':''}" data-save="${r.id}" aria-label="${state.saved.includes(r.id)?'Unsave':'Save'} ${r.name}" aria-pressed="${state.saved.includes(r.id)}">${icon('bookmark')}</button></div><h2>${r.name}</h2><div class="eyebrow">${r.category}</div><div class="study-label">MAIN FUNCTIONS</div>${functionBullets(r)}<details class="region-context"><summary>Definition and example</summary><p>${escapeHTML(r.description)}</p><p><strong>Example</strong><br>${escapeHTML(r.example)}</p></details><button class="text-btn" data-explore="${r.id}">View in 3D →</button></article>`).join('')||'<div class="empty-state">No structures found. Change the search or filter.</div>';
+    $('#library-grid').innerHTML=filtered.map(r=>`<article class="library-card"><div class="library-card-top">${art(r)}<button class="icon-btn ${state.saved.includes(r.id)?'saved':''}" data-save="${r.id}" aria-label="${state.saved.includes(r.id)?'Unsave':'Save'} ${r.name}" aria-pressed="${state.saved.includes(r.id)}">${icon('bookmark')}</button></div><h2>${r.name}</h2><div class="eyebrow">${r.category}</div><div class="study-label">FUNCTIONS IN CONTEXT</div>${functionBullets(r)}${exampleBlock(r)}<details class="region-context"><summary>Anatomical definition</summary><p>${escapeHTML(r.description)}</p></details><button class="text-btn" data-explore="${r.id}">View in 3D →</button></article>`).join('')||'<div class="empty-state">No structures found. Change the search or filter.</div>';
   document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>toggleSave(b.dataset.save));
   document.querySelectorAll('[data-explore]').forEach(b=>b.onclick=()=>{showPage('explore');selectRegion(b.dataset.explore);});
 }
@@ -296,7 +326,7 @@ function renderFlashcards(){
   card.classList.toggle('is-flipped',flashcardFlipped);
   card.setAttribute('aria-pressed',String(flashcardFlipped));
   $('#flashcard-face').textContent=flashcardFlipped?'MAIN FUNCTIONS':'STRUCTURE';
-  $('#flashcard-text').innerHTML=region?(flashcardFlipped?functionBullets(region):escapeHTML(region.name)):'No structures in this group.';
+  $('#flashcard-text').innerHTML=region?(flashcardFlipped?`${functionBullets(region)}${exampleBlock(region)}`:escapeHTML(region.name)):'No structures in this group.';
   $('#flashcard-count').textContent=region?`Card ${flashcardIndex+1} of ${flashcardDeck.length}`:'Card 0 of 0';
   $('#flashcard-flip').textContent=flashcardFlipped?'Show name':'Show functions';
   $('#flashcard-previous').disabled=flashcardDeck.length<2;

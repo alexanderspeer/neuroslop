@@ -21,11 +21,11 @@
     <a class="brand" href="./">SPL-PNL<span class="brand-dot">.</span></a>
     <div class="workspace-label">SPL-PNL · 2017</div>
     <nav>
-      <button class="nav-item active" data-page="explore"><span data-icon="brain"></span> Brain explorer <span class="nav-arrow">↗</span></button>
-      <button class="nav-item" data-page="library"><span data-icon="book"></span> Region library <span class="nav-count">328</span></button>
-      <button class="nav-item" data-page="quiz"><span data-icon="quiz"></span> Practice & quizzes</button>
-      <button class="nav-item" data-page="flashcards"><span data-icon="cards"></span> Flashcards</button>
-      <button class="nav-item" data-page="progress"><span data-icon="chart"></span> Quiz results</button>
+      <button class="nav-item active" data-page="explore">Explore</button>
+      <button class="nav-item" data-page="library">Regions</button>
+      <button class="nav-item" data-page="quiz">Quizzes</button>
+      <button class="nav-item" data-page="flashcards">Flashcards</button>
+      <button class="nav-item" data-page="progress">Results</button>
     </nav>
     <div class="sidebar-note"><span class="note-kicker">QUIZ</span><h3>Six questions</h3><p>Review structures and<br>associated functions.</p><button id="daily">Start quiz <span>→</span></button></div>
     <div class="sidebar-bottom"><span class="avatar">SPL</span><div><strong>Single-subject atlas</strong><small>328 supplied models</small></div><span class="status-dot"></span></div>
@@ -54,7 +54,8 @@
             <h2 id="detail-name">Caudate nucleus</h2>
             <div class="section-label">MAIN FUNCTIONS</div>
             <ul id="detail-functions" class="region-function-list"></ul>
-            <details class="region-context"><summary>Definition and example</summary><div id="detail-description" class="detail-description"></div><p id="detail-example"></p></details>
+            <div id="detail-example" class="region-example"></div>
+            <details class="region-context"><summary>Anatomical definition</summary><div id="detail-description" class="detail-description"></div></details>
             <button id="quiz-region" class="outline-btn">Quiz this structure <span>→</span></button>
             <div class="detail-pagination"><span><b id="region-number">01</b> / <span id="total-regions">328</span> structures</span><div><button id="prev-region" aria-label="Previous region">←</button><button id="next-region" aria-label="Next region">→</button></div></div>
           </aside>
@@ -76,7 +77,7 @@
           </button>
           <div class="flashcard-actions">
             <button id="flashcard-previous" class="outline-btn">← Previous</button>
-            <button id="flashcard-flip" class="primary-btn">Show functions</button>
+            <button id="flashcard-flip" class="primary-btn">Show functions & example</button>
             <button id="flashcard-next" class="outline-btn">Next →</button>
             <button id="flashcard-shuffle" class="text-btn">Shuffle cards</button>
           </div>
