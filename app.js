@@ -220,14 +220,15 @@ $('#brain-label').onclick=()=>{if(innerWidth<650) $('.detail-card').scrollIntoVi
 function setFocus(value){focus=value;brain?.focus(value);$('#view-3d').classList.toggle('selected',!value);$('#view-focus').classList.toggle('selected',value);}
 $('#view-3d').onclick=()=>setFocus(false);$('#view-focus').onclick=()=>setFocus(true);
 $('#zoom-in').onclick=()=>brain?.zoom(.87);$('#zoom-out').onclick=()=>brain?.zoom(1.15);
-function returnToWholeBrain(){activeExplorePool=null;renderRegionGrid();brain?.reset();selectRegion('spl-11');setFocus(false);brain?.hemisphere('both');$('#isolate-region').setAttribute('aria-pressed','false');}
+let cutFlipped=false;
+function returnToWholeBrain(){activeExplorePool=null;cutFlipped=false;renderRegionGrid();brain?.reset();selectRegion('spl-11');setFocus(false);brain?.hemisphere('both');$('#isolate-region').setAttribute('aria-pressed','false');}
 $('#reset-view').onclick=returnToWholeBrain;
 $('#brain-label').ondblclick=()=>{if(focus||$('#isolate-region').classList.contains('active'))returnToWholeBrain();};
 document.addEventListener('keydown',event=>{
   if(event.key!=='Escape'||event.defaultPrevented||page!=='explore'||!accentMenu.hidden||document.querySelector('dialog[open]'))return;
   const target=event.target instanceof Element?event.target:null;
   if(target?.closest('input,select,textarea,[contenteditable="true"]'))return;
-  if(!focus&&!$('#isolate-region').classList.contains('active'))return;
+  if(!focus&&!$('#isolate-region').classList.contains('active')&&$('#cut-plane').value==='none')return;
   event.preventDefault();
   returnToWholeBrain();
 });
@@ -257,6 +258,9 @@ $('#anatomy-layer').onchange=e=>{
 $('#cortex-opacity').oninput=e=>brain?.opacity(Number(e.target.value));
 document.querySelectorAll('[data-structure-group]').forEach(input=>input.onchange=()=>brain?.group(input.dataset.structureGroup,input.checked));
 $('#camera-select').onchange=e=>brain?.view(e.target.value);
+$('#cut-plane').onchange=e=>{cutFlipped=false;brain?.cut(e.target.value,Number($('#cut-position').value),cutFlipped);};
+$('#cut-position').oninput=e=>brain?.cut($('#cut-plane').value,Number(e.target.value),cutFlipped);
+$('#cut-flip').onclick=()=>{cutFlipped=!cutFlipped;brain?.cut($('#cut-plane').value,Number($('#cut-position').value),cutFlipped);};
 $('#isolate-region').onclick=()=>{if(!brain)return;const value=!$('#isolate-region').classList.contains('active');brain.isolate(value);$('#isolate-region').setAttribute('aria-pressed',String(value));};
 $('#labels-toggle').onclick=()=>{labels=!labels;$('#labels-toggle').classList.toggle('active',labels);$('#labels-toggle').setAttribute('aria-pressed',String(labels));brain?.labels(labels);};
 $('#help').onclick=$('#source-info').onclick=()=>$('#info-dialog').showModal();

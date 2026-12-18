@@ -2384,6 +2384,81 @@ h1 {
 }
 
 /* Keep the text-only navigation and atlas details comfortable to scan. */
+.sidebar .site-mark {
+  position: absolute;
+  left: 22px;
+  top: 8px;
+  display: flex;
+  align-items: center;
+  width: 250px;
+  max-width: min(calc(100vw - 44px), calc((100dvh - 16px) * 800 / 440));
+  aspect-ratio: 800 / 440;
+}
+
+.site-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.site-mark .site-mark-dark,
+:root[data-theme="dark"] .site-mark .site-mark-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .site-mark .site-mark-dark {
+  display: block;
+}
+
+@media (max-width: 650px) {
+  .sidebar .site-mark {
+    position: static;
+    flex: 0 0 auto;
+    width: 58px;
+    transform: none;
+  }
+}
+
+#explore-page.active .deep-controls {
+  top: 310px;
+  max-height: min(36vh, 400px);
+}
+
+#explore-page.active .viewer-card:has(#cut-position-control:not([hidden])) .deep-controls {
+  top: 400px;
+  max-height: min(29vh, 330px);
+}
+
+#explore-page.active #cut-position-control {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+}
+
+#explore-page.active #cut-position-control[hidden],
+#explore-page.active #cut-flip[hidden] {
+  display: none;
+}
+
+#cut-position {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+@media (max-width: 650px) {
+  #explore-page.active .deep-controls {
+    top: 275px;
+    max-height: 25vh;
+  }
+
+  #explore-page.active .viewer-card:has(#cut-position-control:not([hidden])) .deep-controls {
+    top: 365px;
+    max-height: 18vh;
+  }
+}
+
 /* Separate content with whitespace rather than decorative rules. */
 .region-example,
 .detail-pagination,

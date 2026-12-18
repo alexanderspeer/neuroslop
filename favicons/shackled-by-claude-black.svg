@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440" role="img" aria-labelledby="title desc">
+  <title id="title">Shackled by Claude</title>
+  <desc id="desc">A stick figure strains toward a pink brain, bracing his legs while his wrists are chained to a computer marked Claude.</desc>
+  <g stroke="#171717" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Anatomical lateral brain, resting on the ground -->
+    <g transform="translate(16 267) scale(.96)" stroke="#a9506b" stroke-width="1.8">
+      <!-- Brainstem -->
+      <path d="M69 62C68 70 72 75 73 82L72 89L84 89C83 83 80 78 82 68Z" fill="#d997af"/>
+      <path d="M74 72q5 3 4 8" stroke="#b86e86" stroke-width="1.4"/>
+      <!-- Cerebellum, behind the brainstem -->
+      <path d="M74 57Q94 50 105 64Q119 76 101 84Q87 89 78 78Q69 70 74 57Z" fill="#d7849f"/>
+      <g stroke="#a75b79" stroke-width="1.45">
+        <path d="M77 63q12-5 24 4M77 68q16-4 29 5M80 73q13-2 24 5M85 78q8 0 14 4"/>
+        <path d="M84 58q8 0 13 3"/>
+      </g>
+      <!-- Cerebrum: lateral profile -->
+      <path d="M12 58
+        C4 53 1 43 5 34
+        C5 27 10 20 16 17
+        C18 10 26 8 32 10
+        C39 3 47 4 53 6
+        C60 0 69 4 74 7
+        C83 4 91 8 95 14
+        C103 15 111 23 112 31
+        C119 39 117 50 111 56
+        C108 63 99 67 90 65
+        C83 70 74 68 69 66
+        C63 74 51 76 44 70
+        C34 73 24 69 22 64
+        C17 64 14 62 12 58Z" fill="#f4b0c4"/>
+      <!-- Faint, organic cortical shading -->
+      <path d="M8 36C17 49 22 52 36 54C48 60 62 59 73 55C88 51 101 48 114 41C115 53 105 64 92 64C84 69 75 68 69 66C61 75 51 76 44 70C34 73 24 69 22 64C13 64 5 50 8 36Z" fill="#e89ab1" stroke="none"/>
+      <!-- Major sulci: central and lateral -->
+      <g stroke="#ae5874" stroke-width="2.05">
+        <path d="M65 6C60 13 70 18 65 25C60 33 61 37 53 42"/>
+        <path d="M17 51C28 40 40 50 49 44C61 37 69 45 82 38"/>
+        <path d="M93 17C91 26 99 29 94 37C91 44 101 47 97 55"/>
+        <!-- Frontal gyri -->
+        <path d="M14 20q11 2 8 12t9 9"/>
+        <path d="M33 12q-6 12 5 13t6 13"/>
+        <path d="M48 9q-5 11 5 15t-3 12"/>
+        <path d="M6 36q9-2 12 6"/>
+        <path d="M25 51q-5 8 6 12"/>
+        <!-- Parietal and occipital gyri -->
+        <path d="M76 11q-5 7 2 12t-2 11"/>
+        <path d="M84 14q10 3 5 10"/>
+        <path d="M107 29q-9 0-6 10t8 6"/>
+        <path d="M85 42q5 7-3 12t-3 10"/>
+        <path d="M103 52q-10-2-12 8"/>
+        <!-- Temporal gyri -->
+        <path d="M39 48q-5 9 6 12t9 10"/>
+        <path d="M57 48q-7 6 1 10t9 6"/>
+        <path d="M70 46q7 3 1 9t3 7"/>
+      </g>
+      <!-- Subtle highlights along the upper cortical surface -->
+      <path d="M19 17q7-6 13-4m8-4q6-3 12 0m25 3q7-2 12 4" stroke="#ffd4df" stroke-width="2" opacity=".85"/>
+    </g>
+    <!-- stickman -->
+    <circle cx="158" cy="125" r="43"/>
+    <!-- Simple black dot eyes, biased toward the lower-left -->
+    <path d="M134 132h.1 M157 140h.1" stroke-width="7.5"/>
+    <path d="M132 151q10-9 21 0" stroke-width="4.5"/>
+    <!-- Body leaning toward the brain, with one leg planted forward
+         and the other stretched behind to brace against the chains. -->
+    <path d="M178 164L255 234"/>
+    <path d="M255 234L167 259L162 350H138"/>
+    <path d="M255 234L310 276L388 329L371 350"/>
+    <path d="M201 185L268 198L337 209"/>
+    <path d="M200 185L264 170L328 177"/>
+    <!-- wrist cuffs -->
+    <rect x="320" y="164" width="20" height="26" rx="5" transform="rotate(12 330 177)" stroke-width="5.5"/>
+    <rect x="329" y="195" width="20" height="27" rx="5" transform="rotate(-12 339 208)" stroke-width="5.5"/>
+    <!-- Taut chains resisting the forward pull -->
+    <g stroke-width="5">
+      <rect x="339" y="170.0" width="32" height="14" rx="7" transform="rotate(-4 355 177.0)"/>
+      <rect x="363" y="168.1" width="32" height="14" rx="7" transform="rotate(-4 379 175.1)"/>
+      <rect x="387" y="166.2" width="32" height="14" rx="7" transform="rotate(-4 403 173.2)"/>
+      <rect x="411" y="164.3" width="32" height="14" rx="7" transform="rotate(-4 427 171.3)"/>
+      <rect x="435" y="162.4" width="32" height="14" rx="7" transform="rotate(-4 451 169.4)"/>
+      <rect x="459" y="160.5" width="32" height="14" rx="7" transform="rotate(-4 475 167.5)"/>
+      <rect x="483" y="158.6" width="32" height="14" rx="7" transform="rotate(-4 499 165.6)"/>
+      <rect x="348" y="201.0" width="32" height="14" rx="7" transform="rotate(-9 364 208.0)"/>
+      <rect x="371" y="197.3" width="32" height="14" rx="7" transform="rotate(-9 387 204.3)"/>
+      <rect x="394" y="193.6" width="32" height="14" rx="7" transform="rotate(-9 410 200.6)"/>
+      <rect x="417" y="189.9" width="32" height="14" rx="7" transform="rotate(-9 433 196.9)"/>
+      <rect x="440" y="186.2" width="32" height="14" rx="7" transform="rotate(-9 456 193.2)"/>
+      <rect x="463" y="182.5" width="32" height="14" rx="7" transform="rotate(-9 479 189.5)"/>
+      <rect x="486" y="178.8" width="32" height="14" rx="7" transform="rotate(-9 502 185.8)"/>
+    </g>
+    <!-- Claude terminal -->
+    <rect x="514" y="69" width="218" height="184" rx="14" stroke-width="7"/>
+    <path d="M515 226h216M623 254v32m-60 1h120" stroke-width="7"/>
+  </g>
+  <!-- Orange asterisk and wordmark -->
+  <g stroke="#D97757" stroke-width="9" stroke-linecap="round">
+    <path d="M623 98v48m-24-24h48m-41-17 34 34m-34 0 34-34"/>
+  </g>
+  <text x="623" y="195" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="600" text-anchor="middle" fill="#171717">Claude</text>
+</svg>

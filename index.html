@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#171922">
   <title>SPL-PNL Brain Atlas</title>
+  <link rel="icon" type="image/svg+xml" href="favicons/shackled-by-claude-white.svg">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="atlas.css">
   <link rel="stylesheet" href="theme.css">
@@ -18,6 +19,7 @@
 </head>
 <body>
   <aside class="sidebar">
+    <a class="site-mark" href="./" aria-label="Brain atlas home"><img class="site-mark-light" src="favicons/shackled-by-claude-black.svg" alt=""><img class="site-mark-dark" src="favicons/shackled-by-claude-white.svg" alt=""></a>
     <a class="brand" href="./">SPL-PNL<span class="brand-dot">.</span></a>
     <div class="workspace-label">SPL-PNL · 2017</div>
     <nav>
@@ -42,6 +44,9 @@
             <div class="atlas-controls">
               <label>Side<select id="hemisphere-select"><option value="left">Left + midline</option><option value="right">Right + midline</option><option value="both" selected>Both + midline</option></select></label>
               <label>View<select id="camera-select"><option value="lateral">Lateral</option><option value="medial">Medial</option><option value="superior">Superior</option><option value="inferior">Inferior</option><option value="anterior">Anterior</option><option value="posterior">Posterior</option></select></label>
+              <label>Slice geometry<select id="cut-plane"><option value="none">No slice</option><option value="axial">Axial / horizontal</option><option value="coronal">Coronal</option><option value="sagittal">Sagittal</option></select></label>
+              <label id="cut-position-control" hidden>Slice position <output id="cut-position-value">50%</output><input id="cut-position" type="range" min="0" max="100" value="50" step="1" aria-label="Slice position"></label>
+              <button id="cut-flip" hidden aria-label="Flip which side of the slice is visible">Flip slice side</button>
               <button id="isolate-region" title="Show only the selected parcel" aria-pressed="false">Isolate</button>
             </div>
             <div id="deep-controls" class="deep-controls"><span>SHOW</span><label><input type="checkbox" data-structure-group="deep" checked> Deep structures</label><label><input type="checkbox" data-structure-group="brainstem" checked> Brainstem</label><label><input type="checkbox" data-structure-group="cerebellum"> Cerebellum</label><label><input type="checkbox" data-structure-group="ventricles"> Ventricles</label><label><input type="checkbox" data-structure-group="white-matter"> Callosum</label></div>

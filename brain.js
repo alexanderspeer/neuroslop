@@ -37,7 +37,8 @@ export async function createBrain(onSelect,onReturnToWhole){
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure=1.1;
   host.appendChild(renderer.domElement);
-  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,1,.1,2500);
+  // A closer-than-needed near plane wastes depth precision on overlapping atlas surfaces.
+  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,1,1,2500);
   const controls=new OrbitControls(camera,renderer.domElement);
   controls.enableDamping=true;controls.enablePan=true;controls.screenSpacePanning=true;
   controls.minDistance=18;controls.maxDistance=1200;
@@ -46,6 +47,33 @@ export async function createBrain(onSelect,onReturnToWhole){
     const light=new THREE.DirectionalLight(color,intensity);light.position.set(...position);scene.add(light);
   }
   const meshes=[],meshById=new Map(),neutral=new THREE.Color('#d9dce1');
+  const cutPlane=new THREE.Plane();
+  let cutAxis='none',cutPosition=50,cutFlipped=false;
+  // Model coordinates are transformed from LPS [x,y,z] to [-y,z-10,-x].
+  const brainRegions=regions.filter(r=>r.group!=='head-neck');
+  const cutRanges={
+    axial:[Math.min(...brainRegions.map(r=>r.bounds[0][2]))-10,Math.max(...brainRegions.map(r=>r.bounds[1][2]))-10],
+    coronal:[-Math.max(...brainRegions.map(r=>r.bounds[1][1])),-Math.min(...brainRegions.map(r=>r.bounds[0][1]))],
+    sagittal:[-Math.max(...brainRegions.map(r=>r.bounds[1][0])),-Math.min(...brainRegions.map(r=>r.bounds[0][0]))],
+  };
+  function updateCut(){
+    if(cutAxis==='none'){
+      renderer.clippingPlanes=[];
+    }else{
+      const [min,max]=cutRanges[cutAxis],value=min+(max-min)*cutPosition/100;
+      const initialSign=cutAxis==='coronal'?1:-1;
+      const sign=cutFlipped?-initialSign:initialSign;
+      cutPlane.normal.set(cutAxis==='coronal'?sign:0,cutAxis==='axial'?sign:0,cutAxis==='sagittal'?sign:0);
+      cutPlane.constant=-sign*value;
+      renderer.clippingPlanes=[cutPlane];
+    }
+    document.querySelector('#cut-plane').value=cutAxis;
+    document.querySelector('#cut-position').value=cutPosition;
+    document.querySelector('#cut-position-value').textContent=`${cutPosition}%`;
+    document.querySelector('#cut-position-control').hidden=cutAxis==='none';
+    document.querySelector('#cut-flip').hidden=cutAxis==='none';
+    dirty=true;
+  }
   let selected=DEFAULT,focus=false,showLabel=true,hemisphere='both',isolated=false,currentView='anterior',dirty=true,layer='whole',cortexOpacity=.12,quizHighlight=false,customPool=null,customPoolOption='';
   const enabledGroups=new Set(['deep','thalamus','hypothalamus','brainstem','cerebellum','tracts','ventricles','sulci']);
   let loaded=0;
@@ -89,12 +117,14 @@ export async function createBrain(onSelect,onReturnToWhole){
     document.querySelectorAll('[data-structure-group]').forEach(input=>input.checked=enabledGroups.has(input.dataset.structureGroup));
   }
   function updateMaterials(){
-    for(const mesh of meshes){
+    for(const [index,mesh] of meshes.entries()){
       const r=mesh.userData.region,active=r.id===selected,cortex=r.type==='cortex';
       mesh.visible=visibleSide(r)&&(!customPool||customPool.has(r.id))&&(!isolated||active)&&(cortex?layer!=='deep':layer!=='cortex'&&(customPool||enabledGroups.has(r.group)));
       const context=cortex&&(layer==='context'||layer==='whole');
       const dimmed=focus&&!active;
       const transparent=context||focus;
+      // Transparent double-sided surfaces accumulate layers and fight over
+      // depth at shared boundaries. Keep those surfaces front-facing.
       const side=(context||dimmed)?THREE.FrontSide:THREE.DoubleSide;
       if(mesh.material.transparent!==transparent||mesh.material.side!==side)mesh.material.needsUpdate=true;
       mesh.material.color.set(quizHighlight&&active?'#d99154':context||dimmed?neutral:r.color);
@@ -102,6 +132,11 @@ export async function createBrain(onSelect,onReturnToWhole){
       mesh.material.transparent=transparent;
       mesh.material.depthWrite=!context&&(!focus||active);
       mesh.material.side=side;
+      // The supplied atlas includes adjacent meshes with coincident faces.
+      // A small stable per-mesh depth bias reduces flickering at those faces.
+      mesh.material.polygonOffset=cutAxis!=='none'&&!transparent;
+      mesh.material.polygonOffsetFactor=0;
+      mesh.material.polygonOffsetUnits=(index%16)+1;
       mesh.renderOrder=focus&&active?10:context?0:1;
     }
     syncUI();dirty=true;
@@ -141,7 +176,7 @@ export async function createBrain(onSelect,onReturnToWhole){
     pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);
     raycaster.setFromCamera(pointer,camera);
     const targets=meshes.filter(m=>m.visible&&!(layer==='context'&&m.userData.region.type==='cortex'));
-    const hits=raycaster.intersectObjects(targets);
+    const hits=raycaster.intersectObjects(targets).filter(hit=>cutAxis==='none'||cutPlane.distanceToPoint(hit.point)>=0);
     return hits.find(h=>h.object.material.opacity===1)||hits[0];
   }
   let start={x:0,y:0};
@@ -156,10 +191,10 @@ export async function createBrain(onSelect,onReturnToWhole){
     if(hit?.object.name===selected&&(focus||isolated))onReturnToWhole();
   });
   function updateLabel(){
-    const r=region(),point=centerOf(r).project(camera),w=host.clientWidth,h=host.clientHeight;
+    const r=region(),center=centerOf(r),clipped=cutAxis!=='none'&&cutPlane.distanceToPoint(center)<0,point=center.project(camera),w=host.clientWidth,h=host.clientHeight;
     label.style.left=`${Math.max(15,Math.min(w-label.offsetWidth-15,(point.x+1)/2*w-70))}px`;
     label.style.top=`${Math.max(65,Math.min(h-55,(-point.y+1)/2*h-65))}px`;
-    label.style.display=showLabel&&meshById.get(selected).visible&&point.z<1?'flex':'none';
+    label.style.display=showLabel&&!clipped&&meshById.get(selected).visible&&point.z<1?'flex':'none';
   }
   function animate(){
     requestAnimationFrame(animate);
@@ -202,12 +237,21 @@ export async function createBrain(onSelect,onReturnToWhole){
     },
     group(group,visible){if(visible)enabledGroups.add(group);else enabledGroups.delete(group);updateMaterials();},
     opacity(value){cortexOpacity=value;updateMaterials();},
+    cut(axis,position=cutPosition,flipped=cutFlipped){
+      if(axis!=='none'&&!cutRanges[axis])return;
+      const changed=axis!==cutAxis;
+      cutAxis=axis;cutPosition=Math.max(0,Math.min(100,Number(position)));cutFlipped=flipped;
+      updateCut();
+      if(changed)updateMaterials();
+      if(changed&&axis!=='none')setView(({axial:'superior',coronal:'anterior',sagittal:'lateral'})[axis]);
+    },
     view(value){if(value==='medial'&&hemisphere==='both'&&region().hemisphere!=='midline'){hemisphere=region().hemisphere;updateMaterials();}setView(value,isolated||region().group==='head-neck');},
-    reset(){selected=DEFAULT;isolated=false;focus=false;hemisphere='both';layer='whole';customPool=null;customPoolOption='';enabledGroups.clear();['deep','thalamus','hypothalamus','brainstem','cerebellum','tracts','ventricles','sulci'].forEach(g=>enabledGroups.add(g));updateMaterials();setView('anterior');},
+    reset(){selected=DEFAULT;isolated=false;focus=false;hemisphere='both';layer='whole';customPool=null;customPoolOption='';cutAxis='none';cutPosition=50;cutFlipped=false;updateCut();enabledGroups.clear();['deep','thalamus','hypothalamus','brainstem','cerebellum','tracts','ventricles','sulci'].forEach(g=>enabledGroups.add(g));updateMaterials();setView('anterior');},
     zoom(factor){camera.position.sub(controls.target).multiplyScalar(factor).add(controls.target);controls.update();dirty=true;},
     snapshot(id){
       const old={selected,focus,hemisphere,isolated,layer,quizHighlight,customPool,customPoolOption,groups:[...enabledGroups],view:currentView,position:camera.position.clone(),target:controls.target.clone(),viewName:document.querySelector('#view-name').textContent};
       const oldSize=renderer.getSize(new THREE.Vector2());
+      const oldClipping=renderer.clippingPlanes;renderer.clippingPlanes=[];
       selected=id;focus=true;quizHighlight=true;hemisphere=region().hemisphere==='midline'?'both':region().hemisphere;
       layer=region().type==='cortex'?'cortex':'deep';
       customPool=null;customPoolOption='';
@@ -218,6 +262,7 @@ export async function createBrain(onSelect,onReturnToWhole){
       updateMaterials();setView(region().view,true);
       renderer.setSize(700,350,false);camera.aspect=2;camera.updateProjectionMatrix();renderer.render(scene,camera);
       const image=renderer.domElement.toDataURL('image/png');
+      renderer.clippingPlanes=oldClipping;
       ({selected,focus,hemisphere,isolated,layer,quizHighlight,customPool,customPoolOption}=old);currentView=old.view;
       enabledGroups.clear();old.groups.forEach(g=>enabledGroups.add(g));
       updateMaterials();camera.position.copy(old.position);controls.target.copy(old.target);controls.update();
